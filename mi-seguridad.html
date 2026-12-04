@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Mi seguridad · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
+  <title>Mi seguridad · Signal Inicio Seguro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body>
+  <div class="app">
+    <header class="barra-superior">
+      <a class="boton-icono" href="chats.html" data-volver aria-label="Volver" data-icono="atras"></a>
+      <h1>Mi seguridad</h1>
+      <span style="width:48px" aria-hidden="true"></span>
+    </header>
+
+    <main class="contenido" aria-busy="true" id="principal">
+      <!-- Mientras carga se muestra un esqueleto (visibilidad del estado, H1) -->
+      <div class="esqueleto" id="esqueleto" aria-hidden="true">
+        <div class="esqueleto__bloque" style="height:116px"></div>
+        <div class="esqueleto__bloque" style="height:276px"></div>
+      </div>
+      <p class="sr-only" role="status" id="cargando">Cargando tu estado de seguridad…</p>
+
+      <div id="panel" hidden>
+        <section class="resumen-seguridad" aria-labelledby="t-resumen">
+          <span class="resumen-seguridad__icono" data-icono="escudoCheck"></span>
+          <div>
+            <h2 id="t-resumen"></h2>
+            <ol class="progreso progreso--4" id="barras" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+            <p id="faltan"></p>
+          </div>
+        </section>
+
+        <ul class="lista-grupo lista-puntos" id="puntos" aria-label="Puntos de seguridad"></ul>
+
+        <div class="acciones-seguridad">
+          <a class="boton boton--primario boton--bloque boton--enlace" id="accion-principal" href="#"></a>
+          <div class="acciones-par">
+            <a class="boton boton--enlace" href="chequeo.html">Cambiar nivel</a>
+            <a class="boton boton--enlace" href="qr.html">Mi código QR</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="barra-pestanas" aria-label="Secciones">
+      <a href="chats.html"><span data-icono="mensaje"></span>Chats</a>
+      <a href="llamadas.html"><span data-icono="telefono"></span>Llamadas</a>
+      <a href="historias.html"><span data-icono="historias"></span>Historias</a>
+      <a href="mi-seguridad.html"><span data-icono="escudo"></span>Seguridad</a>
+    </nav>
+  </div>
+
+  <script src="js/gestos/nucleo.js"></script>
+  <script src="js/ui/componentes.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/pantallas/comun.js"></script>
+  <script src="js/pantallas/mi-seguridad.js"></script>
+</body>
+</html>

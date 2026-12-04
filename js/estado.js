@@ -46,18 +46,18 @@
   /* Niveles del chequeo de privacidad (HU06) y lo que cambia cada uno. */
   var CHEQUEO = {
     basico: {
-      texto: 'Básico', resumen: 'Lo esencial: tu número oculto y los desconocidos van a Solicitudes.',
-      niveles: { foto: 'contactos', descripcion: 'contactos', correo: 'contactos', linkedin: 'nadie', telefono: 'nadie' },
+      texto: 'Básico', resumen: 'Tus contactos ven tu foto, descripción y correo.',
+      niveles: { foto: 'contactos', descripcion: 'contactos', correo: 'contactos', linkedin: 'nadie', telefono: 'nadie', web: 'nadie' },
       grupos: 'contactos', llamadas: 'contactos'
     },
     recomendado: {
-      texto: 'Recomendado', resumen: 'Para la mayoría: solo tus contactos ven tus datos y nadie te agrega a grupos sin permiso.',
-      niveles: { foto: 'contactos', descripcion: 'contactos', correo: 'nadie', linkedin: 'nadie', telefono: 'nadie' },
+      texto: 'Recomendado', resumen: 'Oculta tus datos a desconocidos. Luego te pedimos tu PIN.', sugerido: true,
+      niveles: { foto: 'contactos', descripcion: 'contactos', correo: 'nadie', linkedin: 'nadie', telefono: 'nadie', web: 'nadie' },
       grupos: 'contactos', llamadas: 'contactos'
     },
     maximo: {
-      texto: 'Máximo', resumen: 'Lo más cerrado: nadie ve tus datos y solo tus contactos pueden llamarte.',
-      niveles: { foto: 'nadie', descripcion: 'nadie', correo: 'nadie', linkedin: 'nadie', telefono: 'nadie' },
+      texto: 'Máximo', resumen: 'Todo oculto y mensajes que se borran solos.', temporales: true,
+      niveles: { foto: 'nadie', descripcion: 'nadie', correo: 'nadie', linkedin: 'nadie', telefono: 'nadie', web: 'nadie' },
       grupos: 'nadie', llamadas: 'contactos'
     }
   };
@@ -79,6 +79,7 @@
       grupos: 'contactos',
       llamadas: 'contactos',
       chequeo: 'basico',
+      mensajesTemporales: false,
       pin: false,
       tarjetasOcultas: [],
       revisionOculta: false,
@@ -139,18 +140,22 @@
     return datosActivos().filter(function (d) { return e.niveles[d.id] === 'nadie'; }).length;
   }
 
-  // Los 4 puntos de Mi seguridad (HU09).
+  // Los 4 puntos de Mi seguridad (HU09), en el orden del diseño.
   function puntos() {
     var e = leer();
+    var expuestos = datosActivos().filter(function (d) { return e.niveles[d.id] === 'todos'; });
     return [
-      { id: 'numero', ok: e.niveles.telefono === 'nadie', texto: 'Tu número está oculto',
-        pendiente: 'Tu número es visible', destino: 'privacidad-dato.html#telefono' },
-      { id: 'solicitudes', ok: e.mensajesDesconocidos === 'solicitudes', texto: 'Los desconocidos llegan a Solicitudes',
-        pendiente: 'Los desconocidos te escriben directo', destino: 'privacidad.html' },
-      { id: 'nivel', ok: e.chequeo !== 'basico', texto: 'Nivel de privacidad ' + CHEQUEO[e.chequeo].texto,
-        pendiente: 'Nivel Básico: elige uno más protegido', destino: 'chequeo.html' },
-      { id: 'pin', ok: e.pin, texto: 'PIN de registro creado',
-        pendiente: 'Falta crear tu PIN de registro', destino: 'mi-seguridad.html#pin' }
+      { id: 'nivel', titulo: 'Nivel de privacidad', ok: e.chequeo !== 'basico',
+        estado: CHEQUEO[e.chequeo].texto, destino: 'chequeo.html' },
+      { id: 'desconocidos', titulo: 'Visible a desconocidos', ok: !expuestos.length,
+        estado: expuestos.length
+          ? 'Ven tu ' + expuestos.map(function (d) { return d.nombre.toLowerCase(); }).join(', ')
+          : 'Solo tu nombre y @usuario',
+        destino: 'asi-te-ven.html' },
+      { id: 'solicitudes', titulo: 'Solicitudes de desconocidos', ok: e.mensajesDesconocidos === 'solicitudes',
+        estado: e.mensajesDesconocidos === 'solicitudes' ? 'Activadas' : 'Desactivadas: te escriben directo',
+        destino: 'privacidad.html' },
+      { id: 'pin', titulo: 'PIN de registro', ok: e.pin, estado: e.pin ? 'Creado' : 'Pendiente', destino: 'pin.html' }
     ];
   }
 

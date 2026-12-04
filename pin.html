@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="PIN de registro · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
+  <title>PIN de registro · Signal Inicio Seguro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body>
+  <div class="app">
+    <header class="barra-superior">
+      <a class="boton-icono" href="mi-seguridad.html" data-volver aria-label="Cerrar" data-icono="cerrar"></a>
+      <h1>PIN de registro</h1>
+      <span style="width:48px" aria-hidden="true"></span>
+    </header>
+
+    <main class="contenido">
+      <h2 class="titulo-pantalla titulo-con-icono"><span class="icono-circulo" data-icono="llave"></span><span id="titulo">Crea tu PIN de registro</span></h2>
+      <p style="margin:0;color:var(--color-texto-2)">Si alguien intenta registrar tu número en otro teléfono, necesitará este PIN. Elige uno que no uses en otras cuentas.</p>
+      <button type="button" class="enlace" id="que-es" style="align-self:flex-start">¿Qué es esto?</button>
+
+      <form id="form-pin" class="formulario" novalidate>
+        <div class="campo">
+          <label class="campo__etiqueta" for="pin">PIN (4 a 6 dígitos)</label>
+          <span class="campo__control"><input id="pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" aria-describedby="pin-ayuda pin-error"></span>
+          <span class="campo__ayuda" id="pin-ayuda">No uses tu fecha de nacimiento ni 1234.</span>
+          <span class="campo__error" id="pin-error" role="alert"></span>
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="pin2">Confirma tu PIN</label>
+          <span class="campo__control"><input id="pin2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" aria-describedby="pin2-error"></span>
+          <span class="campo__error" id="pin2-error" role="alert"></span>
+        </div>
+        <label class="casilla casilla--simple"><input type="checkbox" id="mostrar"><span>Mostrar los números</span></label>
+        <button type="submit" class="boton boton--primario boton--bloque">Guardar PIN</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="js/gestos/nucleo.js"></script>
+  <script src="js/ui/componentes.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/pantallas/comun.js"></script>
+  <script src="js/pantallas/pin.js"></script>
+</body>
+</html>
