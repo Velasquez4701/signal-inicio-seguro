@@ -20,6 +20,9 @@ La app abre directo en el recorrido real: la primera vez en la Bienvenida y desp
 | `privacidad.html` | Privacidad (N07) | HU03, HU04, HU07 | |
 | `editar-perfil.html` | Editar perfil, salir sin guardar y guardado con Deshacer (P02, E01, E02) | HU02 | |
 | `privacidad-dato.html` | Privacidad de mi perfil, con listas propias (P03) | HU03 | |
+| `qr.html` | Mi código QR real con @usuario, compartir con error y escanear (P05, E03, E04, N04) | HU05 | |
+| `chequeo.html` | Chequeo de privacidad por niveles (P06) | HU06 | |
+| `mi-seguridad.html`, `pin.html` | Mi seguridad con 4 puntos y PIN de registro (P09, P09b, E05, E06) | HU09 | |
 | `asi-te-ven.html` | Así te ven (P04) | HU03, HU04 | G2 mantener pulsado |
 | `solicitudes.html` | Solicitudes (N08) | HU07, HU10 | G1 deslizar · G3 tirar para actualizar |
 | `llamadas.html`, `historias.html` | Pestañas de la barra inferior (N12, N13) | | |
@@ -42,3 +45,6 @@ HTML5 semántico · CSS3 (variables, flexbox, media queries, `prefers-color-sche
 - Rama `main` = lo que se ve publicado en GitHub Pages.
 - Cada cambio en un commit pequeño con un mensaje que diga qué hace, en español (por ejemplo, «Agrega pantalla N10 Personas bloqueadas»).
 - Antes de subir: abrir las pantallas tocadas y correr `npm test`.
+
+## Créditos
+- Generador de QR: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) de Kazuhiko Arase (licencia MIT), en `js/vendor/qrcode.js`.
