@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Así te ven (P04) · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
+  <meta name="description" content="Así te ven · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
   <title>Así te ven · Signal Inicio Seguro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
@@ -15,7 +15,7 @@
 <body>
   <div class="app">
     <header class="barra-superior">
-      <a class="boton-icono" href="index.html" aria-label="Volver" data-icono="atras"></a>
+      <a class="boton-icono" href="privacidad.html" data-volver aria-label="Volver" data-icono="atras"></a>
       <h1>Así te ven</h1>
       <span style="width:48px" aria-hidden="true"></span>
     </header>
@@ -41,13 +41,15 @@
       </section>
 
       <p class="nota" style="text-align:center">Es solo una vista previa: nadie recibe un aviso.</p>
-      <a class="boton boton--bloque" style="display:grid;place-items:center;text-decoration:none" href="#">Ajustar privacidad</a>
+      <a class="boton boton--bloque" style="display:grid;place-items:center;text-decoration:none" href="privacidad-dato.html">Ajustar privacidad</a>
     </main>
   </div>
 
   <script src="js/gestos/nucleo.js"></script>
   <script src="js/gestos/mantener.js"></script>
   <script src="js/ui/componentes.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/ui/visibilidad.js"></script>
   <script src="js/pantallas/comun.js"></script>
   <script src="js/pantallas/asi-te-ven.js"></script>
 </body>

@@ -115,3 +115,162 @@
 .demo label { display: inline-flex; align-items: center; gap: var(--esp-2); min-height: 44px; cursor: pointer; }
 .demo input { width: 20px; height: 20px; }
 @media (prefers-color-scheme: dark) { .demo { background: #3A3112; color: #FFE7A3; } }
+
+/* =========================================================
+   Componentes de navegación (bloque 1 · TB2)
+   ========================================================= */
+
+/* ---------- Lista agrupada (patrón iOS de Signal) ---------- */
+.grupo-titulo {
+  margin: var(--esp-2) var(--esp-1) calc(-1 * var(--esp-2));
+  font-size: var(--texto-sm); font-weight: 600; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--color-texto-2);
+}
+.lista-grupo {
+  list-style: none; margin: 0; padding: 0 var(--esp-4);
+  border: 1px solid var(--color-borde); border-radius: var(--radio);
+  background: var(--color-superficie);
+}
+.lista-grupo > li + li { border-top: 1px solid var(--color-borde); }
+.fila {
+  display: flex; align-items: center; gap: var(--esp-3);
+  width: 100%; min-height: 56px; padding: var(--esp-2) 0;
+  border: 0; background: transparent; color: inherit; text-align: left;
+  text-decoration: none; cursor: pointer;
+}
+.fila__icono {
+  flex: none; display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: 10px; color: #fff;
+}
+.fila__icono svg { width: 20px; height: 20px; }
+.fila__texto { flex: 1; min-width: 0; }
+.fila__texto small { display: block; color: var(--color-texto-2); font-size: var(--texto-sm); }
+.fila__valor { color: var(--color-texto-2); font-size: var(--texto-sm); text-align: right; }
+.fila__chevron { flex: none; width: 20px; height: 20px; color: var(--color-texto-2); }
+.fila__chevron svg { width: 20px; height: 20px; }
+.lista-grupo__ayuda { margin: calc(-1 * var(--esp-2)) var(--esp-1) 0; font-size: var(--texto-sm); color: var(--color-texto-2); }
+.lista-grupo__ayuda a { color: var(--color-primario); font-weight: 600; }
+
+/* Colores de sección (Telegram, contraste AA blanco sobre color) */
+.tono-verde { background: #157F3D; } .tono-azul { background: #1F4FD1; }
+.tono-morado { background: #6D3FC9; } .tono-rojo { background: #B42318; }
+.tono-naranja { background: #B54708; } .tono-turquesa { background: #0E7090; }
+.tono-gris { background: #4B5260; }
+
+/* ---------- Insignias ---------- */
+.insignia {
+  display: inline-block; padding: 2px 10px; border-radius: var(--radio-pill);
+  font-size: var(--texto-sm); font-weight: 600; white-space: nowrap;
+}
+.insignia--pendiente { background: #FEF0C7; color: #7A4B00; }
+.insignia--nueva { background: var(--color-primario); color: #fff; }
+.insignia--ok { background: var(--color-exito-suave); color: var(--color-exito); }
+@media (prefers-color-scheme: dark) {
+  .insignia--pendiente { background: #4A3A10; color: #FFE7A3; }
+  .insignia--nueva { color: #0F1115; }
+}
+
+/* ---------- Buscador ---------- */
+.buscador {
+  display: flex; align-items: center; gap: var(--esp-2);
+  min-height: var(--toque-min); padding: 0 var(--esp-4);
+  border-radius: var(--radio-pill); background: var(--color-chip); color: var(--color-texto-2);
+}
+.buscador svg { width: 20px; height: 20px; flex: none; }
+.buscador input {
+  flex: 1; min-width: 0; min-height: 44px; border: 0; background: transparent;
+  font: inherit; color: var(--color-texto);
+}
+.buscador input:focus { outline: none; }
+.buscador:focus-within { outline: 3px solid var(--color-foco); outline-offset: 2px; }
+
+/* ---------- Barra inferior de pestañas ---------- */
+.barra-pestanas {
+  position: sticky; bottom: 0; z-index: 5;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--esp-1);
+  margin: 0 var(--esp-3) var(--esp-3); padding: var(--esp-1);
+  border: 1px solid var(--color-borde); border-radius: 32px;
+  background: var(--color-superficie); box-shadow: 0 6px 20px rgba(0,0,0,.08);
+}
+.barra-pestanas a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 56px; border-radius: 26px;
+  color: var(--color-texto-2); text-decoration: none; font-size: 0.8125rem; font-weight: 600;
+}
+.barra-pestanas a svg { width: 24px; height: 24px; }
+.barra-pestanas a[aria-current="page"] { background: var(--color-primario-suave); color: var(--color-primario); }
+
+/* ---------- Avatar con iniciales ---------- */
+.avatar.avatar--iniciales, .avatar--iniciales {
+  background: var(--color-primario-suave); color: var(--color-primario);
+  font-weight: 700; text-decoration: none;
+}
+
+/* ---------- Pasos con barra de progreso (HU01) ---------- */
+.progreso { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--esp-2); margin: 0; padding: 0; list-style: none; }
+.progreso li { height: 6px; border-radius: 3px; background: var(--color-chip); transition: background var(--dur-media); }
+.progreso li[data-hecho="true"] { background: var(--color-primario); }
+
+/* ---------- Tarjeta informativa descartable ---------- */
+.tarjeta-aviso {
+  position: relative; padding: var(--esp-4) var(--esp-6) var(--esp-4) var(--esp-4);
+  border-radius: var(--radio); background: var(--color-primario-suave);
+}
+.tarjeta-aviso h2 { display: flex; align-items: center; gap: var(--esp-2); margin: 0 0 var(--esp-1); font-size: var(--texto-lg); }
+.tarjeta-aviso h2 svg { width: 22px; height: 22px; }
+.tarjeta-aviso p { margin: 0 0 var(--esp-2); color: var(--color-texto-2); }
+.tarjeta-aviso a { color: var(--color-primario); font-weight: 700; }
+.tarjeta-aviso .boton-icono { position: absolute; top: var(--esp-1); right: var(--esp-1); }
+
+/* Botón con aspecto de enlace (acción secundaria) */
+.enlace {
+  min-height: 44px; border: 0; background: transparent; cursor: pointer;
+  color: var(--color-primario); font-weight: 700; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* ---------- Campos de formulario con error en línea ---------- */
+.campo { display: flex; flex-direction: column; gap: var(--esp-1); }
+.campo__etiqueta { font-weight: 600; }
+.campo__control {
+  display: flex; align-items: center; gap: var(--esp-1);
+  min-height: var(--toque-min); padding: 0 var(--esp-4);
+  border: 2px solid var(--color-borde); border-radius: 12px; background: var(--color-superficie);
+  color: var(--color-texto-2);
+}
+.campo__control:focus-within { border-color: var(--color-primario); }
+.campo__control input, .campo__control textarea {
+  flex: 1; min-width: 0; min-height: 44px; border: 0; background: transparent;
+  font: inherit; color: var(--color-texto); resize: none;
+}
+.campo__control input:focus, .campo__control textarea:focus { outline: none; }
+.campo__control:has([aria-invalid="true"]) { border-color: var(--color-peligro); }
+.campo__ayuda { font-size: var(--texto-sm); color: var(--color-texto-2); }
+.campo__error { font-size: var(--texto-sm); color: var(--color-peligro); font-weight: 600; }
+.campo__error:empty { display: none; }
+
+/* ---------- Interruptor ---------- */
+.interruptor {
+  display: flex; align-items: center; gap: var(--esp-3);
+  min-height: 56px; padding: var(--esp-3) 0; cursor: pointer;
+}
+.interruptor > span { flex: 1; }
+.interruptor small { display: block; color: var(--color-texto-2); font-size: var(--texto-sm); }
+.interruptor input {
+  appearance: none; flex: none; position: relative; cursor: pointer;
+  width: 52px; height: 32px; margin: 0; border-radius: 16px; background: var(--color-borde);
+  transition: background var(--dur-corta);
+}
+.interruptor input::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px;
+  border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3);
+  transition: transform var(--dur-corta) var(--curva);
+}
+.interruptor input:checked { background: var(--color-primario); }
+.interruptor input:checked::after { transform: translateX(20px); }
+
+/* ---------- Lista de resumen con íconos ---------- */
+.resumen { list-style: none; margin: 0 0 var(--esp-2); padding: 0; display: flex; flex-direction: column; gap: var(--esp-3); }
+.resumen li { display: flex; align-items: flex-start; gap: var(--esp-3); }
+.resumen svg { flex: none; width: 22px; height: 22px; color: var(--color-primario); margin-top: 1px; }
+.tarjeta-aviso[hidden] { display: none; }
