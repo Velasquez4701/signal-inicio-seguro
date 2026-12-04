@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Chequeo de privacidad · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
+  <title>Chequeo de privacidad · Signal Inicio Seguro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body>
+  <div class="app">
+    <header class="barra-superior">
+      <a class="boton-icono" href="mi-seguridad.html" data-volver aria-label="Volver" data-icono="atras"></a>
+      <h1>Chequeo de privacidad</h1>
+      <span style="width:48px" aria-hidden="true"></span>
+    </header>
+
+    <main class="contenido">
+      <div>
+        <h2 class="titulo-pantalla" id="t-nivel">Elige tu nivel de privacidad</h2>
+        <p class="nota" style="font-size:1rem">No necesitas conocer cada ajuste. Puedes cambiar de nivel cuando quieras.</p>
+      </div>
+
+      <div class="niveles" id="niveles" role="radiogroup" aria-labelledby="t-nivel"></div>
+
+      <section class="cambios" aria-live="polite" aria-labelledby="t-cambios">
+        <h2 id="t-cambios"></h2>
+        <ul id="cambios"></ul>
+      </section>
+
+      <a class="enlace" href="privacidad-dato.html" style="align-self:center">Prefiero ajustar dato por dato</a>
+
+      <div class="acciones-par">
+        <a class="boton boton--enlace" href="mi-seguridad.html" data-volver>Cancelar</a>
+        <button type="button" class="boton boton--primario" id="aplicar">Aplicar</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/gestos/nucleo.js"></script>
+  <script src="js/ui/componentes.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/pantallas/comun.js"></script>
+  <script src="js/pantallas/chequeo.js"></script>
+</body>
+</html>
