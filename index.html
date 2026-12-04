@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Signal Inicio Seguro · prototipo funcional TB2 (concepto académico UPC, no afiliado a Signal)">
+  <title>Signal Inicio Seguro · TB2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <style>
+    .tarjeta-pantalla {
+      display: flex; flex-direction: column; gap: var(--esp-2);
+      padding: var(--esp-4); border-radius: var(--radio);
+      background: var(--color-superficie); border: 1px solid var(--color-borde);
+      color: inherit; text-decoration: none;
+    }
+    .tarjeta-pantalla:hover { border-color: var(--color-primario); }
+    .tarjeta-pantalla h2 { margin: 0; font-size: var(--texto-lg); }
+    .tarjeta-pantalla p { margin: 0; color: var(--color-texto-2); font-size: var(--texto-sm); }
+    .gesto { font-size: var(--texto-sm); }
+    .gesto strong { color: var(--color-primario); }
+    footer { padding: var(--esp-4); text-align: center; font-size: var(--texto-sm); color: var(--color-texto-2); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="barra-superior"><h1>Signal Inicio Seguro</h1></header>
+    <main class="contenido">
+      <p class="nota">Prototipo funcional del Trabajo Final (TB2). Ábrelo en un celular o en el modo dispositivo del navegador para probar los gestos con el dedo; con mouse también funcionan.</p>
+
+      <a class="tarjeta-pantalla" href="solicitudes.html">
+        <h2>N08 · Solicitudes</h2>
+        <p>HU07 solicitudes de desconocidos · HU10 bloquear y reportar</p>
+        <span class="gesto"><strong>G1 Deslizar:</strong> → aceptar, ← bloquear y reportar (con confirmación y Deshacer).</span>
+        <span class="gesto"><strong>G3 Tirar para actualizar:</strong> busca solicitudes nuevas; con error si no hay conexión.</span>
+      </a>
+
+      <a class="tarjeta-pantalla" href="asi-te-ven.html">
+        <h2>P04 · Así te ven</h2>
+        <p>HU03 privacidad por dato · HU04 vista previa del perfil</p>
+        <span class="gesto"><strong>G2 Mantener pulsado:</strong> un dato abre «¿Quién ve tu…?» y la vista previa cambia al instante.</span>
+      </a>
+    </main>
+    <footer>Concepto académico · UPC 1FIS0282 · No afiliado a Signal. Datos de ejemplo ficticios.</footer>
+  </div>
+</body>
+</html>
