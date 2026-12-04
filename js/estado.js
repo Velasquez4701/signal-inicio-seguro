@@ -25,8 +25,23 @@
     { id: 'descripcion', nombre: 'Descripción', art: 'la' },
     { id: 'correo',      nombre: 'Correo',      art: 'lo' },
     { id: 'linkedin',    nombre: 'LinkedIn',    art: 'lo' },
-    { id: 'telefono',    nombre: 'Teléfono',    art: 'lo', sinLista: true }
+    { id: 'telefono',    nombre: 'Teléfono',    art: 'lo', sinLista: true },
+    // Dato opcional: solo aparece en las listas cuando la persona lo agrega (HU02)
+    { id: 'web',         nombre: 'Web',         art: 'la', opcional: true }
   ];
+
+  /* Listas propias (HU03). Familia y Trabajo vienen de ejemplo; las que
+     crea la persona se agregan a NIVELES para que sirvan en todo lado. */
+  var LISTAS_BASE = ['familia', 'trabajo'];
+  function registrarListas(listas) {
+    Object.keys(NIVELES).forEach(function (k) { if (NIVELES[k].lista && LISTAS_BASE.indexOf(k) === -1) delete NIVELES[k]; });
+    (listas || []).forEach(function (l) {
+      NIVELES[l.id] = { texto: l.nombre, ayuda: 'Solo tu lista ' + l.nombre + ' (' + l.miembros.length +
+        (l.miembros.length === 1 ? ' persona)' : ' personas)'), icono: 'grupo', lista: true };
+    });
+  }
+  NIVELES.familia.lista = true;
+  NIVELES.trabajo.lista = true;
 
   /* Niveles del chequeo de privacidad (HU06) y lo que cambia cada uno. */
   var CHEQUEO = {
@@ -55,10 +70,11 @@
       perfil: {
         nombre: 'Lucía Ramos', usuario: 'lucia.r27', iniciales: 'LR',
         descripcion: 'Diseñadora en Lima · Fan del café',
-        correo: 'lucia.ramos@correo.ejemplo', linkedin: 'linkedin.com/in/lucia-ramos',
+        correo: 'lucia.ramos@correo.ejemplo', linkedin: '', web: '',
         telefono: '+51 9•• ••• 482'
       },
-      niveles: { foto: 'familia', descripcion: 'contactos', correo: 'contactos', linkedin: 'nadie', telefono: 'nadie' },
+      niveles: { foto: 'familia', descripcion: 'contactos', correo: 'contactos', linkedin: 'nadie', telefono: 'nadie', web: 'nadie' },
+      listas: [],
       mensajesDesconocidos: 'solicitudes',
       grupos: 'contactos',
       llamadas: 'contactos',
@@ -80,6 +96,7 @@
       var guardado = JSON.parse(localStorage.getItem(CLAVE) || 'null');
       memoria = guardado ? mezclar(inicial(), guardado) : inicial();
     } catch (e) { memoria = inicial(); }
+    registrarListas(memoria.listas);
     return memoria;
   }
 
@@ -96,6 +113,7 @@
   var oyentes = [];
 
   function guardar() {
+    registrarListas(memoria.listas);
     try { localStorage.setItem(CLAVE, JSON.stringify(memoria)); } catch (e) { /* sin almacenamiento */ }
     oyentes.forEach(function (fn) { fn(memoria); });
   }
@@ -110,9 +128,15 @@
   }
 
   /* ---------------- Valores derivados ---------------- */
+  // Datos que se muestran en las listas: los opcionales solo si tienen valor.
+  function datosActivos() {
+    var e = leer();
+    return DATOS.filter(function (d) { return !d.opcional || e.perfil[d.id]; });
+  }
+
   function ocultos() {
     var e = leer();
-    return DATOS.filter(function (d) { return e.niveles[d.id] === 'nadie'; }).length;
+    return datosActivos().filter(function (d) { return e.niveles[d.id] === 'nadie'; }).length;
   }
 
   // Los 4 puntos de Mi seguridad (HU09).
@@ -139,7 +163,7 @@
     leer: leer, cambiar: cambiar,
     alCambiar: function (fn) { oyentes.push(fn); },
     reiniciar: function () { memoria = inicial(); guardar(); },
-    ocultos: ocultos, puntos: puntos, pendientes: pendientes,
+    ocultos: ocultos, puntos: puntos, datosActivos: datosActivos, pendientes: pendientes,
     dato: function (id) { return DATOS.filter(function (d) { return d.id === id; })[0]; }
   };
 
