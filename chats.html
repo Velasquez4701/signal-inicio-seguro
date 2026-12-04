@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Chats · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
+  <title>Chats · Signal Inicio Seguro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body>
+  <div class="app">
+    <header class="barra-superior">
+      <a class="avatar avatar--iniciales avatar--chico" href="ajustes.html" id="avatar" aria-label="Abrir Ajustes">LR</a>
+      <h1>Chats</h1>
+      <span class="grupo-botones">
+        <a class="boton-icono boton-icono--fantasma" href="qr.html#escanear" aria-label="Escanear un código QR" data-icono="escanear"></a>
+        <button type="button" class="boton-icono boton-icono--fantasma" id="nuevo" aria-label="Nuevo mensaje" data-icono="lapiz"></button>
+      </span>
+    </header>
+
+    <main class="contenido">
+      <label class="buscador"><span data-icono="buscar"></span>
+        <span class="sr-only">Buscar chats</span>
+        <input type="search" id="buscar" placeholder="Buscar por nombre o @usuario" autocomplete="off">
+      </label>
+
+      <!-- HU07: la solicitud de un desconocido aparece arriba y separada -->
+      <a class="solicitud-destacada" href="solicitud.html" id="solicitud" hidden>
+        <span class="avatar" data-icono="persona"></span>
+        <span class="solicitud-destacada__texto"><strong>Número desconocido</strong>
+          <small>Solicitud de mensaje · 10:24</small></span>
+        <span class="boton boton--primario boton--chico">Revisar</span>
+      </a>
+
+      <ul class="lista-grupo lista-chats" id="chats" aria-label="Conversaciones">
+        <li><a class="fila" href="#" data-chat><span class="avatar avatar--iniciales">AQ</span>
+          <span class="fila__texto">Andrés Quispe<small>Te pasé el enlace, no mi número</small></span></a></li>
+        <li><a class="fila" href="#" data-chat><span class="avatar avatar--iniciales">GE</span>
+          <span class="fila__texto">Grupo de estudio UX<small>Rosa: ¿Nos vemos a las 6?</small></span></a></li>
+        <li><a class="fila" href="#" data-chat><span class="avatar avatar--iniciales">RT</span>
+          <span class="fila__texto">Rosa Torres<small>Foto</small></span></a></li>
+      </ul>
+      <p class="nota" id="sin-resultados" hidden>No hay chats con ese nombre.</p>
+
+      <section aria-labelledby="t-empezar" id="empezar">
+        <h2 id="t-empezar" class="titulo-seccion">Empezar</h2>
+        <ul class="carrusel" id="tarjetas"></ul>
+      </section>
+    </main>
+
+    <nav class="barra-pestanas" aria-label="Secciones">
+      <a href="chats.html"><span data-icono="mensaje"></span>Chats</a>
+      <a href="llamadas.html"><span data-icono="telefono"></span>Llamadas</a>
+      <a href="historias.html"><span data-icono="historias"></span>Historias</a>
+      <a href="mi-seguridad.html"><span data-icono="escudo"></span>Seguridad</a>
+    </nav>
+  </div>
+
+  <script src="js/gestos/nucleo.js"></script>
+  <script src="js/ui/componentes.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/pantallas/comun.js"></script>
+  <script src="js/pantallas/chats.js"></script>
+</body>
+</html>

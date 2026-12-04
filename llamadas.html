@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Llamadas · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
+  <title>Llamadas · Signal Inicio Seguro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body>
+  <div class="app">
+    <header class="barra-superior">
+      <a class="avatar avatar--iniciales avatar--chico" href="ajustes.html" aria-label="Abrir Ajustes" data-iniciales>LR</a>
+      <h1>Llamadas</h1>
+      <span style="width:48px" aria-hidden="true"></span>
+    </header>
+    <main class="contenido">
+      <ul class="lista-grupo" aria-label="Llamadas recientes">
+        <li><span class="fila"><span class="avatar avatar--iniciales">AQ</span><span class="fila__texto">Andrés Quispe<small>Saliente · ayer, 20:14</small></span></span></li>
+        <li><span class="fila"><span class="avatar avatar--iniciales">RT</span><span class="fila__texto">Rosa Torres<small>Entrante · lunes, 09:02</small></span></span></li>
+      </ul>
+      <h2 class="grupo-titulo" id="g-llamadas">Privacidad</h2>
+      <ul class="lista-grupo" aria-labelledby="g-llamadas">
+        <li><a class="fila" href="privacidad.html"><span class="fila__texto">¿Quién puede llamarte?</span>
+          <span class="fila__valor" data-valor="llamadas"></span><span class="fila__chevron" data-icono="chevron"></span></a></li>
+      </ul>
+    </main>
+    <nav class="barra-pestanas" aria-label="Secciones">
+      <a href="chats.html"><span data-icono="mensaje"></span>Chats</a>
+      <a href="llamadas.html"><span data-icono="telefono"></span>Llamadas</a>
+      <a href="historias.html"><span data-icono="historias"></span>Historias</a>
+      <a href="mi-seguridad.html"><span data-icono="escudo"></span>Seguridad</a>
+    </nav>
+  </div>
+  <script src="js/gestos/nucleo.js"></script>
+  <script src="js/ui/componentes.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/pantallas/comun.js"></script>
+  <script>
+    (function () {
+      var e = Estado.leer(), t = { todos: 'Todos', contactos: 'Contactos', nadie: 'Nadie' };
+      document.querySelector('[data-valor="llamadas"]').textContent = t[e.llamadas];
+      document.querySelector('[data-iniciales]').textContent = e.perfil.iniciales;
+    })();
+  </script>
+</body>
+</html>
