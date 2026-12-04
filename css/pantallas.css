@@ -167,3 +167,19 @@
 .avatar.avatar--iniciales { background: var(--color-primario-suave); color: var(--color-primario); }
 .carrusel { scroll-padding-inline: var(--esp-4); }
 .tarjeta-empezar a { padding-top: 40px; }
+
+/* ---------- P02 Editar perfil ---------- */
+.foto-perfil { display: flex; flex-direction: column; align-items: center; gap: var(--esp-1); }
+.avatar--xl { width: 76px; height: 76px; font-size: 1.5rem; }
+.formulario { display: flex; flex-direction: column; gap: var(--esp-5); }
+.formulario .enlace--icono { align-self: flex-start; }
+.barra-superior .boton--chico { padding: 0 var(--esp-4); }
+
+/* ---------- P03 Privacidad de mi perfil ---------- */
+.lista-datos-nivel { list-style: none; margin: 0; padding: 0 var(--esp-4); border: 1px solid var(--color-borde); border-radius: var(--radio); background: var(--color-superficie); }
+.dato-nivel { padding: var(--esp-4) 0; display: flex; flex-direction: column; gap: var(--esp-2); }
+.dato-nivel + .dato-nivel { border-top: 1px solid var(--color-borde); }
+.dato-nivel__titulo { display: flex; align-items: center; gap: var(--esp-2); margin: 0; font-size: var(--texto-lg); }
+.dato-nivel__titulo svg { width: 22px; height: 22px; }
+.dato-nivel__titulo small { margin-left: auto; font-size: var(--texto-sm); font-weight: 400; color: var(--color-texto-2); }
+.dato-nivel--resaltado { animation: destello 1400ms var(--curva); border-radius: 10px; }

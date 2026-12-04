@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Privacidad de mi perfil · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
+  <title>Privacidad de mi perfil · Signal Inicio Seguro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body>
+  <div class="app">
+    <header class="barra-superior">
+      <a class="boton-icono" href="privacidad.html" data-volver aria-label="Volver" data-icono="atras"></a>
+      <h1>Privacidad de mi perfil</h1>
+      <span style="width:48px" aria-hidden="true"></span>
+    </header>
+
+    <main class="contenido">
+      <p style="margin:0;font-size:var(--texto-lg)">Elige quién ve cada dato de tu perfil.</p>
+      <p class="nota">Todos: cualquier persona. Contactos: tus contactos. Lista: solo quienes elijas. Nadie: solo tú.</p>
+
+      <ul class="lista-datos-nivel" id="datos" aria-label="Datos de tu perfil"></ul>
+
+      <a class="boton boton--primario boton--bloque boton--enlace" href="privacidad.html" data-volver>Terminar y continuar</a>
+      <a class="boton boton--bloque boton--enlace" href="asi-te-ven.html">Ver cómo me ven</a>
+    </main>
+  </div>
+
+  <script src="js/gestos/nucleo.js"></script>
+  <script src="js/ui/componentes.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/ui/visibilidad.js"></script>
+  <script src="js/pantallas/comun.js"></script>
+  <script src="js/pantallas/privacidad-dato.js"></script>
+</body>
+</html>
