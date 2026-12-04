@@ -25,7 +25,7 @@
 
   // Pantallas que aún se están programando: avisan en vez de dar error.
   // Se quitan de la lista a medida que se publican.
-  var PRONTO = ['qr.html', 'chequeo.html', 'mi-seguridad.html',
+  var PRONTO = [
                 'solicitud.html', 'alerta.html', 'bloqueados.html'];
 
   document.addEventListener('click', function (e) {

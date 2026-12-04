@@ -183,3 +183,89 @@
 .dato-nivel__titulo svg { width: 22px; height: 22px; }
 .dato-nivel__titulo small { margin-left: auto; font-size: var(--texto-sm); font-weight: 400; color: var(--color-texto-2); }
 .dato-nivel--resaltado { animation: destello 1400ms var(--curva); border-radius: 10px; }
+
+/* ---------- P06 Chequeo de privacidad ---------- */
+.titulo-pantalla { margin: 0 0 var(--esp-2); font-size: var(--texto-xl); }
+.niveles { display: flex; flex-direction: column; gap: var(--esp-3); }
+.nivel-tarjeta {
+  display: flex; gap: var(--esp-3); align-items: flex-start; width: 100%;
+  padding: var(--esp-4); border: 2px solid var(--color-borde); border-radius: var(--radio);
+  background: var(--color-superficie); text-align: left; cursor: pointer;
+}
+.nivel-tarjeta strong { font-size: var(--texto-lg); }
+.nivel-tarjeta small { display: block; margin-top: var(--esp-1); color: var(--color-texto-2); font-size: var(--texto-base); }
+.nivel-tarjeta__radio { flex: none; width: 24px; height: 24px; margin-top: 2px; border: 2px solid var(--color-texto-2); border-radius: 50%; }
+.nivel-tarjeta[aria-checked="true"] { border-color: var(--color-primario); background: var(--color-primario-suave); }
+.nivel-tarjeta[aria-checked="true"] .nivel-tarjeta__radio { border: 7px solid var(--color-primario); }
+.cambios { padding: var(--esp-4); border: 1px solid var(--color-borde); border-radius: var(--radio); background: var(--color-superficie); }
+.cambios h2 { margin: 0 0 var(--esp-3); font-size: var(--texto-base); }
+.cambios ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--esp-2); }
+.cambios li { display: flex; gap: var(--esp-2); color: var(--color-texto-2); }
+.cambios li.cambia { color: var(--color-texto); }
+.cambios li svg { flex: none; width: 20px; height: 20px; margin-top: 1px; }
+.cambios li.cambia svg { color: var(--color-exito); }
+.acciones-par { display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-3); }
+
+/* ---------- P09 Mi seguridad ---------- */
+.esqueleto { display: flex; flex-direction: column; gap: var(--esp-4); }
+.esqueleto__bloque {
+  border-radius: var(--radio);
+  background: linear-gradient(90deg, var(--color-chip) 25%, var(--color-superficie) 50%, var(--color-chip) 75%);
+  background-size: 200% 100%; animation: brillo 1.2s linear infinite;
+}
+@keyframes brillo { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .esqueleto__bloque { animation: none; } }
+#panel { display: flex; flex-direction: column; gap: var(--esp-4); }
+.resumen-seguridad {
+  display: flex; align-items: center; gap: var(--esp-4);
+  padding: var(--esp-4); border-radius: var(--radio); background: var(--color-primario-suave);
+}
+.resumen-seguridad--completo { background: var(--color-exito-suave); }
+.resumen-seguridad__icono { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--color-superficie); color: var(--color-primario); }
+.resumen-seguridad--completo .resumen-seguridad__icono { color: var(--color-exito); }
+.resumen-seguridad__icono svg { width: 32px; height: 32px; }
+.resumen-seguridad h2 { margin: 0 0 var(--esp-2); font-size: var(--texto-lg); }
+.resumen-seguridad p { margin: var(--esp-2) 0 0; font-size: var(--texto-sm); color: var(--color-texto-2); }
+.progreso--4 { grid-template-columns: repeat(4, 1fr); }
+.resumen-seguridad--completo .progreso li[data-hecho="true"] { background: var(--color-exito); }
+.punto { display: flex; align-items: center; gap: var(--esp-1); }
+.punto .fila { flex: 1; }
+.punto__icono { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; }
+.punto__icono svg { width: 20px; height: 20px; }
+.punto__icono--ok { background: var(--color-exito-suave); color: var(--color-exito); }
+.punto__icono--pendiente { background: #FEF0C7; color: #7A4B00; }
+.punto__estado { font-weight: 600; }
+.punto__estado--ok { color: var(--color-exito) !important; }
+.punto__estado--pendiente { color: #7A4B00 !important; }
+@media (prefers-color-scheme: dark) {
+  .punto__icono--pendiente { background: #4A3A10; color: #FFE7A3; }
+  .punto__estado--pendiente { color: #FFD47A !important; }
+}
+.punto__ayuda { flex: none; color: var(--color-primario); }
+.acciones-seguridad { display: flex; flex-direction: column; gap: var(--esp-3); }
+
+/* ---------- PIN ---------- */
+.titulo-con-icono { display: flex; align-items: center; gap: var(--esp-3); }
+.icono-circulo { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--color-primario-suave); color: var(--color-primario); }
+.icono-circulo svg { width: 24px; height: 24px; }
+.casilla--simple { border: 0; }
+.texto-centrado { text-align: center; color: var(--color-texto-2); }
+.texto-centrado strong { color: var(--color-texto); }
+
+/* ---------- P05 Mi código QR ---------- */
+.tarjeta-qr { display: flex; flex-direction: column; align-items: center; gap: var(--esp-4); padding: var(--esp-5) var(--esp-4); border-radius: 22px; background: var(--color-primario-suave); }
+.tarjeta-qr__perfil { display: flex; align-items: center; gap: var(--esp-3); }
+.tarjeta-qr__perfil .avatar { background: var(--color-superficie); }
+.tarjeta-qr__perfil strong { display: block; font-size: var(--texto-lg); }
+.tarjeta-qr__perfil small { color: var(--color-texto-2); font-size: var(--texto-base); }
+.tarjeta-qr__codigo { display: grid; place-items: center; width: 220px; height: 220px; padding: var(--esp-2); border-radius: 18px; background: #fff; }
+.tarjeta-qr__codigo svg { width: 100%; height: 100%; }
+.tarjeta-qr__nota { display: flex; align-items: center; gap: var(--esp-2); margin: 0; color: var(--color-primario); font-weight: 600; }
+.tarjeta-qr__nota svg { width: 20px; height: 20px; }
+.cargando { display: flex; flex-direction: column; align-items: center; gap: var(--esp-3); color: #4B5260; font-size: var(--texto-sm); }
+.cargando__giro { width: 36px; height: 36px; border: 4px solid #E8EEFC; border-top-color: #1F4FD1; border-radius: 50%; animation: giro .8s linear infinite; }
+@keyframes giro { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .cargando__giro { animation-duration: 3s; } }
+button.tarjeta-perfil { width: 100%; text-align: left; cursor: pointer; font: inherit; }
+
+.acciones-par .boton { padding: 0 var(--esp-3); }
