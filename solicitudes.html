@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Solicitudes de mensaje (N08) · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
+  <title>Solicitudes · Signal Inicio Seguro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/gestos.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body>
+  <div class="app">
+    <header class="barra-superior">
+      <a class="boton-icono" href="index.html" aria-label="Volver" data-icono="atras"></a>
+      <h1>Solicitudes</h1>
+      <!-- Alternativa visible al gesto G3 (tirar para actualizar) -->
+      <button type="button" class="boton-icono boton-actualizar" id="btn-actualizar"
+              aria-label="Buscar solicitudes nuevas" data-icono="actualizar"></button>
+    </header>
+
+    <!-- Solo prototipo: permite probar el caso de error sin apagar el wifi -->
+    <div class="demo" role="group" aria-label="Opciones de la demostración">
+      <strong>Demo:</strong>
+      <label><input type="checkbox" id="sin-conexion"> Simular sin conexión</label>
+      <button type="button" class="boton-texto" id="reiniciar">Reiniciar demo</button>
+    </div>
+
+    <main class="contenido" id="principal">
+      <div class="segmentado" role="tablist" aria-label="Bandejas de solicitudes">
+        <button type="button" role="tab" id="tab-quiza" aria-controls="lista" aria-selected="true" data-bandeja="quiza">Quizá conozcas (0)</button>
+        <button type="button" role="tab" id="tab-spam" aria-controls="lista" aria-selected="false" data-bandeja="spam">Spam (0)</button>
+      </div>
+
+      <p class="aviso-info"><span data-icono="info"></span>
+        <span>Quien te escribe no sabe que viste su mensaje hasta que aceptes. Las solicitudes de más de 30 días se eliminan solas.</span>
+      </p>
+
+      <div id="pistas"></div>
+      <div id="error-conexion" class="error-conexion" role="alert" hidden></div>
+
+      <!-- G3: zona donde se puede tirar hacia abajo -->
+      <section class="zona-refrescar" id="zona" aria-label="Lista de solicitudes">
+        <div class="refrescar" aria-hidden="true">
+          <span class="refrescar__icono" data-icono="flecha"></span>
+          <span class="refrescar__texto">Tira para buscar solicitudes</span>
+        </div>
+        <div class="zona-refrescar__contenido" id="zona-contenido">
+          <p class="nota actualizado" id="actualizado">Actualizado hace un momento</p>
+          <!-- G1: cada tarjeta se puede deslizar -->
+          <ul class="lista-solicitudes" id="lista" role="tabpanel"></ul>
+        </div>
+      </section>
+
+      <p class="nota">Elige quién puede escribirte en <a href="#">Ajustes › Privacidad</a>.</p>
+    </main>
+  </div>
+
+  <script src="js/gestos/nucleo.js"></script>
+  <script src="js/gestos/deslizar.js"></script>
+  <script src="js/gestos/tirar-para-actualizar.js"></script>
+  <script src="js/ui/componentes.js"></script>
+  <script src="js/pantallas/comun.js"></script>
+  <script src="js/pantallas/solicitudes.js"></script>
+</body>
+</html>
