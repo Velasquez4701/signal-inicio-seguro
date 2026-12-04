@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Bienvenida · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
+  <title>Bienvenida · Signal Inicio Seguro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body>
+  <div class="app">
+    <main class="contenido bienvenida">
+      <div class="bienvenida__cabecera">
+        <span class="marca"><span class="marca__logo" data-icono="escudoCheck"></span>Inicio Seguro</span>
+        <a class="enlace" href="mi-seguridad.html" data-omitir>Omitir</a>
+      </div>
+
+      <div>
+        <p class="nota" id="paso-texto" aria-live="polite">Paso 1 de 3</p>
+        <ol class="progreso" aria-hidden="true"><li data-hecho="true"></li><li></li><li></li></ol>
+      </div>
+
+      <!-- Cada paso es una sección; solo se muestra la actual (HU01: máximo 3 pasos) -->
+      <section class="paso" data-paso="1" aria-labelledby="t1">
+        <div class="ilustracion" aria-hidden="true">
+          <span class="ilustracion__burbuja" data-icono="mensaje">Solo tú y tu contacto</span>
+          <span class="ilustracion__circulo" data-icono="candado"></span>
+        </div>
+        <h1 id="t1">Tus mensajes, solo para ti</h1>
+        <p>Tus chats están cifrados: nadie más puede leerlos. Tú decides qué muestras en tu perfil y quién lo ve.</p>
+      </section>
+
+      <section class="paso" data-paso="2" aria-labelledby="t2" hidden>
+        <div class="ilustracion" aria-hidden="true">
+          <span class="ilustracion__burbuja" data-icono="ojo">Contactos</span>
+          <span class="ilustracion__circulo" data-icono="persona"></span>
+        </div>
+        <h1 id="t2">Tú eliges quién ve cada dato</h1>
+        <p>Tu foto, tu correo o tu número pueden verlos todos, tus contactos, una lista como Familia o nadie. Y puedes comprobar cómo te ven.</p>
+      </section>
+
+      <section class="paso" data-paso="3" aria-labelledby="t3" hidden>
+        <h1 id="t3">Prepara tu perfil</h1>
+        <p>Con tu @usuario te encuentran sin conocer tu número.</p>
+        <form id="form-perfil" novalidate>
+          <label class="campo">
+            <span class="campo__etiqueta">Tu @usuario</span>
+            <span class="campo__control"><span aria-hidden="true">@</span>
+              <input id="usuario" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false"
+                     aria-describedby="usuario-ayuda usuario-error" required minlength="3" maxlength="24"></span>
+            <span class="campo__ayuda" id="usuario-ayuda">De 3 a 24 caracteres: letras, números, punto o guion bajo.</span>
+            <span class="campo__error" id="usuario-error" role="alert"></span>
+          </label>
+          <label class="interruptor">
+            <span><strong>Ocultar mi número</strong><small>Recomendado. Nadie verá tu número en tu perfil.</small></span>
+            <input type="checkbox" role="switch" id="ocultar-numero" checked>
+          </label>
+        </form>
+      </section>
+
+      <div class="bienvenida__acciones">
+        <button type="button" class="boton boton--primario boton--bloque" id="siguiente">Siguiente</button>
+        <a class="enlace" href="mi-seguridad.html" data-omitir id="omitir-guia">Omitir la guía</a>
+        <p class="nota" style="text-align:center">Puedes volver a verla en Ajustes › Ver la guía de inicio.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/gestos/nucleo.js"></script>
+  <script src="js/ui/componentes.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/pantallas/comun.js"></script>
+  <script src="js/pantallas/bienvenida.js"></script>
+</body>
+</html>
