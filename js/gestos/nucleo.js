@@ -52,6 +52,16 @@
     return maximo * (1 - Math.exp(-distancia / maximo));
   };
 
+  /* La simulación «sin conexión» de la demo se mantiene al cambiar de pantalla. */
+  try {
+    if (sessionStorage.getItem('sis:sinConexion') === '1') document.documentElement.dataset.simularSinConexion = 'true';
+  } catch (e) { /* sin almacenamiento */ }
+  Gestos.simularSinConexion = function (activo) {
+    document.documentElement.dataset.simularSinConexion = String(!!activo);
+    try { sessionStorage.setItem('sis:sinConexion', activo ? '1' : '0'); } catch (e) { /* */ }
+    window.dispatchEvent(new Event(activo ? 'offline' : 'online'));
+  };
+
   /** Lee si la página está en línea; el prototipo permite simular "sin conexión". */
   Gestos.enLinea = function () {
     if (document.documentElement.dataset.simularSinConexion === 'true') return false;

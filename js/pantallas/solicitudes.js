@@ -250,14 +250,16 @@
 
   /* ---------------- Demo ---------------- */
   document.getElementById('sin-conexion').addEventListener('change', function (e) {
-    document.documentElement.dataset.simularSinConexion = String(e.target.checked);
+    Gestos.simularSinConexion(e.target.checked);
     if (!e.target.checked) errorEl.hidden = true;
   });
   document.getElementById('reiniciar').addEventListener('click', function () {
     try { localStorage.removeItem('pista:deslizar'); localStorage.removeItem('pista:tirar'); } catch (e) { /* */ }
+    Gestos.simularSinConexion(false);
     location.reload();
   });
   window.addEventListener('online', function () { errorEl.hidden = true; });
+  document.getElementById('sin-conexion').checked = !Gestos.enLinea();
   setInterval(function () {
     actualizadoEl.textContent = 'Actualizado ' + tiempoRelativo(estado.ultimaActualizacion) + ' · tira hacia abajo para buscar';
   }, 30000);

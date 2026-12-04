@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Alerta de posible estafa · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
+  <title>Alerta de posible estafa · Signal Inicio Seguro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body>
+  <div class="app">
+    <header class="barra-superior barra-superior--chat">
+      <a class="boton-icono" href="chats.html" data-volver aria-label="Volver" data-icono="atras"></a>
+      <span class="avatar avatar--chico" data-icono="persona"></span>
+      <h1 class="barra-superior__titulo-chat">+51 9•• ••• 731<small>No está en tus contactos</small></h1>
+    </header>
+    <!-- Solo prototipo: permite probar el reporte pendiente sin apagar el wifi -->
+    <div class="demo" role="group" aria-label="Opciones de la demostración">
+      <strong>Demo:</strong>
+      <label><input type="checkbox" data-demo-conexion> Simular sin conexión</label>
+    </div>
+
+    <main class="contenido contenido--chat" id="principal">
+      <p class="fecha-chat">Hoy</p>
+      <div class="burbuja burbuja--recibida">
+        <p>Hola, te escribimos de tu banco. Tu cuenta será bloqueada hoy. Transfiere S/ 200 para validarla aquí: <span class="enlace-sospechoso">corto.ejemplo/x7Kq2</span></p>
+        <small>10:31</small>
+      </div>
+
+      <!-- Alerta tranquila: explica las señales sin asustar -->
+      <section class="alerta-estafa" id="alerta" role="region" aria-labelledby="t-alerta">
+        <h2 id="t-alerta"><span data-icono="alerta"></span>Este mensaje podría ser una estafa</h2>
+        <ul class="senales senales--alerta">
+          <li data-icono="check">Pide una transferencia de dinero</li>
+          <li data-icono="check">Incluye un enlace desconocido</li>
+          <li data-icono="check">Dice ser un banco desde un número personal</li>
+        </ul>
+        <p>Los bancos no piden transferencias por chat. No abras el enlace ni compartas códigos.</p>
+        <button type="button" class="boton boton--peligro boton--bloque" id="bloquear">Bloquear y reportar</button>
+        <button type="button" class="enlace" id="ignorar">Ignorar alerta</button>
+      </section>
+
+      <!-- Alerta oculta: queda una nota para volver a verla -->
+      <p class="nota-alerta" id="alerta-oculta" hidden><span data-icono="info"></span>
+        <span>Ocultaste la alerta de este chat.</span>
+        <button type="button" class="boton-texto" id="mostrar-alerta">Ver de nuevo</button></p>
+
+      <!-- Número bloqueado -->
+      <p class="nota-alerta nota-alerta--bloqueado" id="bloqueado" hidden><span data-icono="bloquear"></span>
+        <span>Bloqueaste este número. No puede escribirte ni llamarte.</span>
+        <a class="boton-texto" href="bloqueados.html">Ver bloqueados</a></p>
+    </main>
+
+    <form class="escribir" id="escribir">
+      <label class="sr-only" for="mensaje">Escribe un mensaje</label>
+      <input id="mensaje" placeholder="Escribe un mensaje" autocomplete="off">
+      <button type="submit" class="boton-icono" aria-label="Enviar" data-icono="flecha"></button>
+    </form>
+  </div>
+
+  <script src="js/gestos/nucleo.js"></script>
+  <script src="js/ui/componentes.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/ui/bloqueo.js"></script>
+  <script src="js/pantallas/comun.js"></script>
+  <script src="js/pantallas/alerta.js"></script>
+</body>
+</html>

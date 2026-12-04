@@ -84,7 +84,10 @@
       tarjetasOcultas: [],
       revisionOculta: false,
       solicitudesNuevas: 1,
-      bloqueados: [{ id: 'b1', nombre: '+44 7•• •••• 905', desde: 'hace 3 semanas' }],
+      solicitudAceptada: false,
+      // Chat con el mensaje de estafa: activa (con alerta), ignorada o bloqueada
+      estafa: 'activa',
+      bloqueados: [{ id: 'b1', nombre: '+44 7•• •••• 905', desde: 'hace 3 semanas', reporte: null }],
       reportesPendientes: 0
     };
   }
@@ -168,6 +171,9 @@
     leer: leer, cambiar: cambiar,
     alCambiar: function (fn) { oyentes.push(fn); },
     reiniciar: function () { memoria = inicial(); guardar(); },
+    // Copia del estado para deshacer una acción después de cambiar de pantalla.
+    instantanea: function () { return JSON.stringify(leer()); },
+    restaurar: function (copia) { memoria = JSON.parse(copia); guardar(); },
     ocultos: ocultos, puntos: puntos, datosActivos: datosActivos, pendientes: pendientes,
     dato: function (id) { return DATOS.filter(function (d) { return d.id === id; })[0]; }
   };

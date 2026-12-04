@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Solicitud de mensaje · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
+  <title>Solicitud de mensaje · Signal Inicio Seguro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body>
+  <div class="app">
+    <header class="barra-superior">
+      <a class="boton-icono" href="chats.html" data-volver aria-label="Volver" data-icono="atras"></a>
+      <h1>Solicitud de mensaje</h1>
+      <span style="width:48px" aria-hidden="true"></span>
+    </header>
+    <!-- Solo prototipo: permite probar el reporte pendiente sin apagar el wifi -->
+    <div class="demo" role="group" aria-label="Opciones de la demostración">
+      <strong>Demo:</strong>
+      <label><input type="checkbox" data-demo-conexion> Simular sin conexión</label>
+    </div>
+
+    <main class="contenido" id="principal">
+      <div class="remitente">
+        <span class="avatar avatar--grande" data-icono="persona"></span>
+        <h2 class="remitente__nombre">Número desconocido</h2>
+        <p class="remitente__detalle"><span id="numero">+62 8•• •••• 219</span> quiere escribirte</p>
+      </div>
+
+      <!-- Contexto para decidir antes de responder -->
+      <section class="tarjeta-contexto" aria-labelledby="t-antes">
+        <h3 id="t-antes">Antes de responder</h3>
+        <ul class="senales">
+          <li data-icono="persona">No está en tus contactos</li>
+          <li data-icono="mundo">Número de otro país (+62)</li>
+          <li data-icono="grupo">No tienen grupos en común</li>
+          <li data-icono="mensaje">Primer mensaje: hoy, 10:24</li>
+        </ul>
+      </section>
+
+      <div class="burbuja burbuja--recibida">
+        <p>Hola, vi tu perfil y quería proponerte un trabajo desde casa. Ganarías buen dinero con solo unas horas al día. ¿Te interesa?</p>
+        <small>10:24</small>
+      </div>
+
+      <p class="aviso-info"><span data-icono="ojo"></span>
+        <span>No sabrá que leíste su mensaje hasta que aceptes.</span></p>
+
+      <section class="decision" aria-labelledby="t-decision">
+        <h3 id="t-decision">¿Quieres conversar con esta persona?</h3>
+        <div class="decision__acciones">
+          <button type="button" class="boton boton--peligro-contorno" id="bloquear">Bloquear</button>
+          <button type="button" class="boton" id="eliminar">Eliminar</button>
+          <button type="button" class="boton boton--primario" id="aceptar">Aceptar</button>
+        </div>
+        <p class="nota">Bloquear también la reporta como spam. Eliminar la quita sin avisarle.</p>
+      </section>
+    </main>
+
+    <!-- Cuando ya no hay solicitud pendiente -->
+    <main class="contenido" id="vacio" hidden>
+      <div class="vacio">
+        <div class="vacio__icono" data-icono="mensaje"></div>
+        <h2>No tienes solicitudes pendientes</h2>
+        <p>Cuando alguien que no está en tus contactos te escriba, aparecerá aquí para que decidas antes de responder.</p>
+      </div>
+      <a class="boton boton--primario boton--bloque boton--enlace" href="chats.html">Volver a mis chats</a>
+    </main>
+  </div>
+
+  <script src="js/gestos/nucleo.js"></script>
+  <script src="js/ui/componentes.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/ui/bloqueo.js"></script>
+  <script src="js/pantallas/comun.js"></script>
+  <script src="js/pantallas/solicitud.js"></script>
+</body>
+</html>

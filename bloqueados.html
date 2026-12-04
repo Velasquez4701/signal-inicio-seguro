@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Personas bloqueadas · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
+  <title>Personas bloqueadas · Signal Inicio Seguro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body>
+  <div class="app">
+    <header class="barra-superior">
+      <a class="boton-icono" href="ajustes.html" data-volver aria-label="Volver" data-icono="atras"></a>
+      <h1>Personas bloqueadas</h1>
+      <span style="width:48px" aria-hidden="true"></span>
+    </header>
+
+    <main class="contenido">
+      <p class="aviso-info"><span data-icono="info"></span>
+        <span>Las personas bloqueadas no pueden escribirte, llamarte ni ver tus cambios de perfil. No se les avisa.</span></p>
+      <ul class="lista-grupo" id="lista" aria-label="Personas bloqueadas"></ul>
+      <div class="vacio" id="vacio" hidden>
+        <div class="vacio__icono" data-icono="bloquear"></div>
+        <h2>No has bloqueado a nadie</h2>
+        <p>Si un número te molesta o intenta estafarte, puedes bloquearlo desde su chat o su solicitud.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/gestos/nucleo.js"></script>
+  <script src="js/ui/componentes.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/ui/bloqueo.js"></script>
+  <script src="js/pantallas/comun.js"></script>
+  <script src="js/pantallas/bloqueados.js"></script>
+</body>
+</html>

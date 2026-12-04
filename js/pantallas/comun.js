@@ -25,8 +25,7 @@
 
   // Pantallas que aún se están programando: avisan en vez de dar error.
   // Se quitan de la lista a medida que se publican.
-  var PRONTO = [
-                'solicitud.html', 'alerta.html', 'bloqueados.html'];
+  var PRONTO = [];
 
   document.addEventListener('click', function (e) {
     var volver = e.target.closest('[data-volver]');
@@ -36,6 +35,30 @@
       e.preventDefault();
       window.UI.aviso('Esta pantalla llega en el próximo avance del prototipo.');
     }
+  });
+
+  /* Aviso que se muestra en la pantalla siguiente (por ejemplo, al
+     aceptar una solicitud y volver a Chats). Si trae una copia del
+     estado, el aviso ofrece Deshacer. */
+  window.UI.avisarAlLlegar = function (texto, copia) {
+    try { sessionStorage.setItem('sis:aviso', JSON.stringify({ texto: texto, copia: copia || null })); } catch (e) { /* */ }
+  };
+  try {
+    var pendiente = JSON.parse(sessionStorage.getItem('sis:aviso') || 'null');
+    sessionStorage.removeItem('sis:aviso');
+    if (pendiente) {
+      setTimeout(function () {
+        window.UI.aviso(pendiente.texto, pendiente.copia ? {
+          alDeshacer: function () { window.Estado.restaurar(pendiente.copia); window.UI.aviso('Listo, se deshizo.'); }
+        } : {});
+      }, 300);
+    }
+  } catch (e) { /* sin almacenamiento */ }
+
+  /* Casilla de la demo «Simular sin conexión» (solo prototipo). */
+  document.querySelectorAll('[data-demo-conexion]').forEach(function (c) {
+    c.checked = !window.Gestos.enLinea();
+    c.addEventListener('change', function () { window.Gestos.simularSinConexion(c.checked); });
   });
 
   var pagina = location.pathname.split('/').pop() || 'index.html';

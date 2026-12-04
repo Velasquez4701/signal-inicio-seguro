@@ -269,3 +269,95 @@
 button.tarjeta-perfil { width: 100%; text-align: left; cursor: pointer; font: inherit; }
 
 .acciones-par .boton { padding: 0 var(--esp-3); }
+
+/* =========================================================
+   Bloque 4 · Solicitud, alerta de estafa y bloqueo
+   ========================================================= */
+:root { --color-alerta: #7A4B00; --color-alerta-suave: #FEF4DC; --color-alerta-borde: #F0C36D; }
+@media (prefers-color-scheme: dark) {
+  :root { --color-alerta: #F6C66B; --color-alerta-suave: #2E2412; --color-alerta-borde: #7A5A1E; }
+}
+
+/* ---------- P07 Solicitud de mensaje ---------- */
+.remitente { display: flex; flex-direction: column; align-items: center; gap: var(--esp-1); text-align: center; }
+.remitente__nombre { margin: var(--esp-2) 0 0; font-size: var(--texto-xl); }
+.remitente__detalle { margin: 0; color: var(--color-texto-2); }
+.tarjeta-contexto {
+  padding: var(--esp-4); border: 1px solid var(--color-borde); border-radius: var(--radio);
+  background: var(--color-superficie);
+}
+.tarjeta-contexto h3, .decision h3 { margin: 0 0 var(--esp-3); font-size: var(--texto-base); }
+.senales { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--esp-3); }
+.senales li { display: flex; align-items: center; gap: var(--esp-3); }
+.senales svg { flex: none; width: 20px; height: 20px; color: var(--color-texto-2); }
+.burbuja {
+  align-self: flex-start; max-width: 85%;
+  padding: var(--esp-3) var(--esp-4); border-radius: 20px 20px 20px 6px;
+  background: var(--color-superficie); border: 1px solid var(--color-borde);
+}
+.burbuja p { margin: 0; }
+.burbuja small { display: block; margin-top: var(--esp-1); text-align: right; color: var(--color-texto-2); font-size: var(--texto-sm); }
+.decision { text-align: center; }
+.decision__acciones { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--esp-2); }
+.decision__acciones .boton { padding: 0 var(--esp-2); }
+.decision .nota { margin-top: var(--esp-3); }
+.boton--peligro-contorno { border-color: var(--color-peligro); color: var(--color-peligro); }
+.contenido[hidden] { display: none; }
+
+/* ---------- P08 Alerta de estafa ---------- */
+.barra-superior--chat { gap: var(--esp-2); }
+.barra-superior--chat .avatar { width: 40px; height: 40px; }
+.barra-superior--chat .avatar svg { width: 22px; height: 22px; }
+.barra-superior .barra-superior__titulo-chat { text-align: left; font-size: var(--texto-base); }
+.barra-superior__titulo-chat small { display: block; font-weight: 400; font-size: var(--texto-sm); color: var(--color-texto-2); }
+.fecha-chat { align-self: center; margin: 0; padding: 2px var(--esp-3); border-radius: var(--radio-pill); background: var(--color-chip); font-size: var(--texto-sm); }
+.enlace-sospechoso { color: var(--color-texto-2); text-decoration: underline dotted; word-break: break-all; }
+.alerta-estafa {
+  display: flex; flex-direction: column; gap: var(--esp-3);
+  padding: var(--esp-4); border: 1px solid var(--color-alerta-borde); border-radius: var(--radio);
+  background: var(--color-alerta-suave);
+}
+.alerta-estafa[hidden] { display: none; }
+.alerta-estafa h2 { display: flex; align-items: center; gap: var(--esp-2); margin: 0; font-size: var(--texto-lg); color: var(--color-alerta); }
+.alerta-estafa h2 svg { flex: none; width: 24px; height: 24px; }
+.alerta-estafa p { margin: 0; }
+.senales--alerta svg { color: var(--color-alerta); }
+.alerta-estafa .enlace { align-self: center; }
+.nota-alerta {
+  display: flex; align-items: center; gap: var(--esp-2); margin: 0;
+  padding: var(--esp-2) var(--esp-3); border-radius: var(--radio);
+  background: var(--color-chip); font-size: var(--texto-sm);
+}
+.nota-alerta[hidden] { display: none; }
+.nota-alerta > span:nth-child(2) { flex: 1; }
+.nota-alerta svg { flex: none; width: 20px; height: 20px; }
+.nota-alerta--bloqueado { background: var(--color-peligro-suave); }
+.nota-alerta a.boton-texto { display: inline-grid; place-items: center; color: inherit; }
+.escribir {
+  position: sticky; bottom: 0; display: flex; gap: var(--esp-2); align-items: center;
+  padding: var(--esp-3) var(--esp-4); background: var(--color-superficie); border-top: 1px solid var(--color-borde);
+}
+.escribir[hidden] { display: none; }
+.escribir input {
+  flex: 1; min-height: 44px; padding: 0 var(--esp-4); border: 1px solid var(--color-borde);
+  border-radius: var(--radio-pill); background: var(--color-fondo); color: inherit; font: inherit;
+}
+.escribir .boton-icono { background: var(--color-primario); color: #fff; }
+.texto-alerta { color: var(--color-alerta); font-weight: 700; }
+
+/* ---------- P10 Resultado del bloqueo ---------- */
+.resultado { align-items: center; text-align: center; }
+.resultado__icono {
+  display: grid; place-items: center; width: 72px; height: 72px; margin-top: var(--esp-5);
+  border-radius: 50%; background: var(--color-exito-suave); color: var(--color-exito);
+}
+.resultado__icono svg { width: 36px; height: 36px; }
+.resultado__titulo { margin: 0; font-size: var(--texto-xl); }
+.resultado__titulo:focus { outline: none; }
+.resultado__texto { margin: 0; color: var(--color-texto-2); }
+.resultado__detalle { width: 100%; text-align: left; }
+.resultado__acciones { width: 100%; margin-top: auto; display: flex; flex-direction: column; gap: var(--esp-3); }
+.fila__icono.tono-rojo, .fila__icono.tono-verde, .fila__icono.tono-gris, .fila__icono.tono-naranja { color: #fff; }
+.escribir .boton-icono svg { transform: rotate(180deg); }
+#lista .avatar { width: 40px; height: 40px; }
+#lista .fila__texto strong { display: block; white-space: nowrap; }

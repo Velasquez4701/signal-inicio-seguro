@@ -25,9 +25,13 @@ La app abre directo en el recorrido real: la primera vez en la Bienvenida y desp
 | `mi-seguridad.html`, `pin.html` | Mi seguridad con 4 puntos y PIN de registro (P09, P09b, E05, E06) | HU09 | |
 | `asi-te-ven.html` | Así te ven (P04) | HU03, HU04 | G2 mantener pulsado |
 | `solicitudes.html` | Solicitudes (N08) | HU07, HU10 | G1 deslizar · G3 tirar para actualizar |
+| `solicitud.html` | Solicitud de mensaje con contexto y 3 acciones (P07) | HU07, HU10 | |
+| `alerta.html` | Alerta de posible estafa en el chat, ocultar con confirmación (P08) | HU08, HU10 | |
+| `bloqueo-hecho.html` | Resultado del bloqueo con Deshacer y reporte pendiente sin conexión (P10, E08) | HU10 | |
+| `bloqueados.html` | Personas bloqueadas, desbloquear con Deshacer (N10) | HU10 | |
 | `llamadas.html`, `historias.html` | Pestañas de la barra inferior (N12, N13) | | |
 
-Lo que la persona elige en una pantalla se ve en las demás: `js/estado.js` guarda el estado (como las variables del prototipo de Figma) y «Ajustes › Reiniciar la demo» lo devuelve al inicio.
+Lo que la persona elige en una pantalla se ve en las demás: `js/estado.js` guarda el estado (como las variables del prototipo de Figma) y «Ajustes › Reiniciar la demo» lo devuelve al inicio. La casilla «Simular sin conexión» de la demo se mantiene al cambiar de pantalla, para probar el reporte pendiente sin apagar el wifi.
 
 Ficha completa para el informe: [docs/gestos.md](docs/gestos.md). Capturas: `docs/capturas/`.
 

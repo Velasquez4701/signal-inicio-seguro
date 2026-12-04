@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Bloqueo hecho · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
+  <title>Bloqueo hecho · Signal Inicio Seguro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body>
+  <div class="app">
+    <header class="barra-superior">
+      <a class="boton-icono" href="chats.html" aria-label="Cerrar" data-icono="cerrar"></a>
+      <h1 class="sr-only">Resultado del bloqueo</h1>
+      <span style="width:48px" aria-hidden="true"></span>
+    </header>
+    <!-- Solo prototipo: permite probar el reporte pendiente sin apagar el wifi -->
+    <div class="demo" role="group" aria-label="Opciones de la demostración">
+      <strong>Demo:</strong>
+      <label><input type="checkbox" data-demo-conexion> Simular sin conexión</label>
+    </div>
+
+    <main class="contenido resultado" id="principal">
+      <div class="resultado__icono" data-icono="check"></div>
+      <h2 class="resultado__titulo" id="titulo" tabindex="-1">Bloqueaste y reportaste este número</h2>
+      <p class="resultado__texto">Ya no puede enviarte mensajes ni llamarte.</p>
+
+      <ul class="lista-grupo resultado__detalle">
+        <li><div class="fila"><span class="fila__icono tono-rojo" data-icono="bloquear"></span>
+          <span class="fila__texto">Bloqueo activo<small id="numero">+62 8•• •••• 219</small></span></div></li>
+        <li><div class="fila" id="fila-reporte" aria-live="polite"><span class="fila__icono tono-verde" id="icono-reporte"></span>
+          <span class="fila__texto"><span id="reporte-titulo">Reporte enviado</span><small id="reporte-texto">Lo revisaremos sin mostrarle tus datos.</small></span></div></li>
+        <li id="fila-sin-conexion"><div class="fila"><span class="fila__icono tono-gris" data-icono="nube"></span>
+          <span class="fila__texto">¿Sin conexión?<small>El reporte queda pendiente y se envía al reconectar.</small></span></div></li>
+      </ul>
+
+      <div class="resultado__acciones">
+        <a class="boton boton--primario boton--bloque boton--enlace" href="chats.html">Volver a mis chats</a>
+        <button type="button" class="boton boton--bloque" id="deshacer">Deshacer bloqueo</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/gestos/nucleo.js"></script>
+  <script src="js/ui/componentes.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/ui/bloqueo.js"></script>
+  <script src="js/pantallas/comun.js"></script>
+  <script src="js/pantallas/bloqueo-hecho.js"></script>
+</body>
+</html>

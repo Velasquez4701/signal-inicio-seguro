@@ -179,6 +179,75 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
   ok((await page.locator('.hoja').innerText()).includes('No se pudo compartir'), 'sin conexión, compartir ofrece reintentar o copiar');
   await ctx.setOffline(false);
 
+  console.log('Solicitud de mensaje');
+  await page.goto(base + 'chats.html');
+  ok((await page.locator('#chat-estafa').innerText()).includes('Posible estafa'), 'Chats marca el mensaje sospechoso');
+  await page.locator('#solicitud').click();
+  await page.waitForURL(/solicitud\.html/);
+  const contexto = await page.locator('.tarjeta-contexto').innerText();
+  ok(contexto.includes('+62') && contexto.includes('grupos en común') && contexto.includes('Primer mensaje'),
+    'muestra país, grupos en común y si es el primer mensaje');
+  ok((await page.locator('#principal').innerText()).includes('No sabrá que leíste'), 'aclara que no hay confirmación de lectura');
+  ok(await page.locator('.decision__acciones .boton').count() === 3, 'tiene las tres acciones visibles');
+  await page.locator('#aceptar').click();
+  await page.waitForURL(/chats\.html/);
+  await espera(500);
+  ok(await page.locator('#chat-aceptado').isVisible() && !(await page.locator('#solicitud').isVisible()),
+    'Aceptar pasa la conversación a Chats');
+  await page.locator('.aviso__accion').click();
+  await espera(200);
+  ok(await page.locator('#solicitud').isVisible(), 'y se puede deshacer');
+
+  console.log('Alerta de estafa y bloqueo');
+  await page.goto(base + 'alerta.html');
+  ok((await page.locator('#alerta').innerText()).includes('Pide una transferencia'), 'la alerta explica las señales');
+  await page.locator('#ignorar').click();
+  await espera(300);
+  await page.getByRole('button', { name: 'Sí, ocultar' }).click();
+  await espera(300);
+  ok(!(await page.locator('#alerta').isVisible()) && await page.locator('#alerta-oculta').isVisible(), 'ocultar la alerta pide confirmación');
+  await page.locator('.aviso__accion').click();
+  await espera(200);
+  ok(await page.locator('#alerta').isVisible(), 'y se puede deshacer');
+  await page.locator('#bloquear').click();
+  await espera(300);
+  ok(await page.locator('.hoja').count() === 1, 'bloquear pide una sola confirmación');
+  await page.getByRole('button', { name: 'Sí, bloquear y reportar' }).click();
+  await page.waitForURL(/bloqueo-hecho\.html/);
+  ok((await page.locator('#principal').innerText()).includes('Reporte enviado'), 'el resultado confirma el bloqueo y el reporte');
+  await page.goto(base + 'chats.html');
+  ok(!(await page.locator('#chat-estafa').isVisible()), 'el chat bloqueado sale de Chats');
+  await page.goBack();
+  await page.locator('#deshacer').click();
+  await page.waitForURL(/alerta\.html/);
+  await espera(500);
+  ok(await page.locator('#alerta').isVisible() && (await page.locator('.aviso').innerText()).includes('Desbloqueaste'),
+    '«Deshacer bloqueo» devuelve el chat como estaba');
+
+  console.log('Bloqueo sin conexión');
+  await page.goto(base + 'solicitud.html');
+  await page.locator('[data-demo-conexion]').check();
+  await page.locator('#bloquear').click();
+  await espera(300);
+  await page.getByRole('button', { name: 'Sí, bloquear y reportar' }).click();
+  await page.waitForURL(/bloqueo-hecho\.html/);
+  await espera(1400);
+  ok((await page.locator('#reporte-titulo').innerText()) === 'Reporte pendiente', 'sin conexión el reporte queda pendiente');
+  await page.locator('[data-demo-conexion]').uncheck();
+  await espera(900);
+  ok((await page.locator('#reporte-titulo').innerText()) === 'Reporte enviado', 'al reconectar se envía solo');
+
+  console.log('Personas bloqueadas');
+  await page.goto(base + 'bloqueados.html');
+  const antes = await page.locator('#lista > li').count();
+  ok(antes === 2, 'lista los números bloqueados');
+  await page.getByRole('button', { name: /Desbloquear \+44/ }).click();
+  await espera(200);
+  ok(await page.locator('#lista > li').count() === antes - 1, 'desbloquear quita el número');
+  await page.locator('.aviso__accion').click();
+  await espera(200);
+  ok(await page.locator('#lista > li').count() === antes, 'y se puede deshacer');
+
   ok(errores.length === 0, 'sin errores de JavaScript' + (errores.length ? ': ' + errores.join(' | ') : ''));
   await navegador.close();
   console.log(fallas ? `\n${fallas} prueba(s) fallaron` : '\nTodas las pruebas pasaron');

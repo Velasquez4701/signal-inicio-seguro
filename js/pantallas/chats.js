@@ -19,6 +19,10 @@
     var e = Estado.leer();
     document.getElementById('avatar').textContent = e.perfil.iniciales;
     document.getElementById('solicitud').hidden = !e.solicitudesNuevas;
+    mostrarChat('chat-estafa', e.estafa !== 'bloqueada');
+    document.getElementById('estafa-resumen').innerHTML = (e.estafa === 'activa' ? '<span class="texto-alerta">Posible estafa</span> · ' : '') +
+      'Hola, te escribimos de tu banco…';
+    mostrarChat('chat-aceptado', e.solicitudAceptada && !e.bloqueados.some(function (b) { return b.id === 's1'; }));
 
     var lista = document.getElementById('tarjetas');
     lista.innerHTML = '';
@@ -37,6 +41,12 @@
       lista.appendChild(li);
     });
   }
+  // Chats que aparecen o no según lo que hizo la persona (bloquear, aceptar).
+  function mostrarChat(id, visible) {
+    var li = document.getElementById(id);
+    li.dataset.oculto = String(!visible);
+    li.hidden = !visible;
+  }
   Estado.alCambiar(pintar);
   pintar();
 
@@ -46,7 +56,7 @@
     var q = ev.target.value.trim().toLowerCase().replace(/^@/, '');
     var hay = 0;
     filas.forEach(function (li) {
-      var coincide = li.textContent.toLowerCase().indexOf(q) !== -1;
+      var coincide = li.dataset.oculto !== 'true' && li.textContent.toLowerCase().indexOf(q) !== -1;
       li.hidden = !coincide; if (coincide) hay++;
     });
     document.getElementById('sin-resultados').hidden = hay > 0;
