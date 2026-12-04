@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Ajustes · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
+  <title>Ajustes · Signal Inicio Seguro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body>
+  <div class="app">
+    <header class="barra-superior">
+      <a class="boton-icono" href="chats.html" data-volver aria-label="Cerrar Ajustes" data-icono="cerrar"></a>
+      <h1>Ajustes</h1>
+      <span style="width:48px" aria-hidden="true"></span>
+    </header>
+
+    <main class="contenido">
+      <!-- N11: buscar un ajuste con palabras propias -->
+      <label class="buscador"><span data-icono="buscar"></span>
+        <span class="sr-only">Buscar en Ajustes</span>
+        <input type="search" id="buscar" placeholder="Buscar en Ajustes" autocomplete="off" aria-describedby="sin-resultados">
+      </label>
+      <p class="nota" id="sin-resultados" role="status"></p>
+
+      <a class="tarjeta-perfil" href="editar-perfil.html" data-buscar="perfil nombre foto usuario correo linkedin descripción">
+        <span class="avatar avatar--iniciales avatar--grande" id="iniciales">LR</span>
+        <span class="fila__texto"><strong id="nombre">Lucía Ramos</strong><small><span id="usuario">@lucia.r27</span> · Editar perfil</small></span>
+        <span class="fila__chevron" data-icono="chevron"></span>
+      </a>
+
+      <h2 class="grupo-titulo" id="g1">Privacidad y seguridad</h2>
+      <ul class="lista-grupo" aria-labelledby="g1">
+        <li><a class="fila" href="mi-seguridad.html" data-buscar="mi seguridad panel estado pin protegido puntos">
+          <span class="fila__icono tono-verde" data-icono="escudo"></span><span class="fila__texto">Mi seguridad</span>
+          <span class="fila__valor" id="v-seguridad"></span><span class="fila__chevron" data-icono="chevron"></span></a></li>
+        <li><a class="fila" href="privacidad.html" data-buscar="privacidad quién ve número teléfono foto correo datos ocultar">
+          <span class="fila__icono tono-azul" data-icono="candado"></span><span class="fila__texto">Privacidad</span>
+          <span class="fila__valor" id="v-privacidad"></span><span class="fila__chevron" data-icono="chevron"></span></a></li>
+        <li><a class="fila" href="chequeo.html" data-buscar="chequeo de privacidad nivel básico recomendado máximo">
+          <span class="fila__icono tono-morado" data-icono="escudoCheck"></span><span class="fila__texto">Chequeo de privacidad</span>
+          <span class="fila__valor" id="v-chequeo"></span><span class="fila__chevron" data-icono="chevron"></span></a></li>
+        <li><a class="fila" href="bloqueados.html" data-buscar="personas bloqueadas bloquear desbloquear">
+          <span class="fila__icono tono-rojo" data-icono="bloquear"></span><span class="fila__texto">Personas bloqueadas</span>
+          <span class="fila__valor" id="v-bloqueados"></span><span class="fila__chevron" data-icono="chevron"></span></a></li>
+      </ul>
+
+      <h2 class="grupo-titulo" id="g2">Contactos</h2>
+      <ul class="lista-grupo" aria-labelledby="g2">
+        <li><a class="fila" href="solicitudes.html" data-buscar="contactos solicitudes desconocidos spam mensajes">
+          <span class="fila__icono tono-naranja" data-icono="grupo"></span><span class="fila__texto">Contactos y solicitudes</span>
+          <span class="fila__valor" id="v-solicitudes"></span><span class="fila__chevron" data-icono="chevron"></span></a></li>
+        <li><a class="fila" href="qr.html" data-buscar="mi código qr enlace invitar compartir usuario">
+          <span class="fila__icono tono-turquesa" data-icono="qr"></span><span class="fila__texto">Mi código QR</span>
+          <span class="fila__valor" id="v-qr"></span><span class="fila__chevron" data-icono="chevron"></span></a></li>
+      </ul>
+
+      <h2 class="grupo-titulo" id="g3">General</h2>
+      <ul class="lista-grupo" aria-labelledby="g3">
+        <li><button type="button" class="fila" id="cuenta" data-buscar="cuenta apariencia modo oscuro texto grande notificaciones">
+          <span class="fila__icono tono-gris" data-icono="ajustes"></span><span class="fila__texto">Cuenta, apariencia y notificaciones</span>
+          <span class="fila__chevron" data-icono="chevron"></span></button></li>
+        <li><a class="fila" href="bienvenida.html" data-buscar="ver la guía de inicio ayuda tutorial">
+          <span class="fila__icono tono-gris" data-icono="info"></span><span class="fila__texto">Ver la guía de inicio</span>
+          <span class="fila__chevron" data-icono="chevron"></span></a></li>
+        <li><button type="button" class="fila" id="reiniciar" data-buscar="reiniciar demo prototipo">
+          <span class="fila__icono tono-gris" data-icono="actualizar"></span><span class="fila__texto">Reiniciar la demo<small>Vuelve al estado inicial del prototipo</small></span></button></li>
+      </ul>
+    </main>
+  </div>
+
+  <script src="js/gestos/nucleo.js"></script>
+  <script src="js/ui/componentes.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/pantallas/comun.js"></script>
+  <script src="js/pantallas/ajustes.js"></script>
+</body>
+</html>

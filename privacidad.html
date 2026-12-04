@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Privacidad · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
+  <title>Privacidad · Signal Inicio Seguro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body>
+  <div class="app">
+    <header class="barra-superior">
+      <a class="boton-icono" href="ajustes.html" data-volver aria-label="Volver" data-icono="atras"></a>
+      <h1>Privacidad</h1>
+      <span style="width:48px" aria-hidden="true"></span>
+    </header>
+
+    <main class="contenido">
+      <!-- Tarjeta «Revisión de privacidad» (patrón de WhatsApp), descartable -->
+      <section class="tarjeta-aviso" id="revision" aria-labelledby="t-revision">
+        <h2 id="t-revision"><span data-icono="escudoCheck"></span>Revisión de privacidad</h2>
+        <p>Elige un nivel listo y explicado en palabras simples. Toma un minuto.</p>
+        <a href="chequeo.html">Iniciar revisión</a>
+        <button type="button" class="boton-icono boton-icono--fantasma" id="cerrar-revision" aria-label="Ocultar la revisión de privacidad" data-icono="cerrar"></button>
+      </section>
+
+      <h2 class="grupo-titulo" id="g-info">Quién puede ver tu información</h2>
+      <ul class="lista-grupo" id="datos" aria-labelledby="g-info"></ul>
+      <p class="lista-grupo__ayuda">Comprueba qué ve un contacto y qué ve un desconocido. <a href="asi-te-ven.html">Ver cómo me ven</a></p>
+
+      <h2 class="grupo-titulo" id="g-escribir">Quién puede escribirte y llamarte</h2>
+      <ul class="lista-grupo" aria-labelledby="g-escribir">
+        <li><button type="button" class="fila" data-ajuste="mensajesDesconocidos"><span class="fila__texto">Mensajes de desconocidos</span>
+          <span class="fila__valor"></span><span class="fila__chevron" data-icono="chevron"></span></button></li>
+        <li><button type="button" class="fila" data-ajuste="grupos"><span class="fila__texto">Agregarte a grupos</span>
+          <span class="fila__valor"></span><span class="fila__chevron" data-icono="chevron"></span></button></li>
+        <li><button type="button" class="fila" data-ajuste="llamadas"><span class="fila__texto">Llamadas</span>
+          <span class="fila__valor"></span><span class="fila__chevron" data-icono="chevron"></span></button></li>
+      </ul>
+      <p class="lista-grupo__ayuda" id="ayuda-desconocidos"></p>
+
+      <h2 class="grupo-titulo" id="g-seguridad">Seguridad</h2>
+      <ul class="lista-grupo" aria-labelledby="g-seguridad">
+        <li><a class="fila" href="mi-seguridad.html#pin"><span class="fila__texto">PIN de registro</span>
+          <span class="fila__valor" id="v-pin"></span><span class="fila__chevron" data-icono="chevron"></span></a></li>
+      </ul>
+    </main>
+  </div>
+
+  <script src="js/gestos/nucleo.js"></script>
+  <script src="js/ui/componentes.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/ui/visibilidad.js"></script>
+  <script src="js/pantallas/comun.js"></script>
+  <script src="js/pantallas/privacidad.js"></script>
+</body>
+</html>
