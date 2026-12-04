@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Solicitudes de mensaje (N08) · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
+  <meta name="description" content="Solicitudes de mensaje · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
   <title>Solicitudes · Signal Inicio Seguro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
@@ -15,7 +15,7 @@
 <body>
   <div class="app">
     <header class="barra-superior">
-      <a class="boton-icono" href="index.html" aria-label="Volver" data-icono="atras"></a>
+      <a class="boton-icono" href="chats.html" data-volver aria-label="Volver" data-icono="atras"></a>
       <h1>Solicitudes</h1>
       <!-- Alternativa visible al gesto G3 (tirar para actualizar) -->
       <button type="button" class="boton-icono boton-actualizar" id="btn-actualizar"
@@ -55,7 +55,7 @@
         </div>
       </section>
 
-      <p class="nota">Elige quién puede escribirte en <a href="#">Ajustes › Privacidad</a>.</p>
+      <p class="nota">Elige quién puede escribirte en <a href="privacidad.html">Ajustes › Privacidad</a>.</p>
     </main>
   </div>
 
@@ -63,6 +63,7 @@
   <script src="js/gestos/deslizar.js"></script>
   <script src="js/gestos/tirar-para-actualizar.js"></script>
   <script src="js/ui/componentes.js"></script>
+  <script src="js/estado.js"></script>
   <script src="js/pantallas/comun.js"></script>
   <script src="js/pantallas/solicitudes.js"></script>
 </body>
