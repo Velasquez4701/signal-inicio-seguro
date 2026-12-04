@@ -1,0 +1,12 @@
+{
+  "name": "signal-inicio-seguro",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Prototipo frontend de Signal Inicio Seguro (TB2, Diseño y Tecnologías UX, UPC). Concepto académico, no afiliado a Signal.",
+  "scripts": {
+    "test": "node pruebas/gestos.test.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  }
+}
