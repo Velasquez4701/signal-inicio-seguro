@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Editar perfil · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
+  <title>Editar perfil · Signal Inicio Seguro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body>
+  <div class="app">
+    <header class="barra-superior">
+      <a class="enlace enlace--icono" href="ajustes.html" id="cancelar"><span data-icono="cerrar"></span>Cancelar</a>
+      <h1>Editar perfil</h1>
+      <button type="submit" form="perfil" class="boton boton--primario boton--chico" id="guardar">Guardar</button>
+    </header>
+
+    <main class="contenido">
+      <div class="foto-perfil">
+        <span class="avatar avatar--iniciales avatar--xl" id="iniciales" aria-hidden="true">LR</span>
+        <button type="button" class="enlace" id="cambiar-foto">Cambiar foto</button>
+      </div>
+
+      <form id="perfil" class="formulario" novalidate>
+        <div class="campo">
+          <label class="campo__etiqueta" for="nombre">Nombre</label>
+          <span class="campo__control"><input id="nombre" name="nombre" autocomplete="name" maxlength="40" required aria-describedby="nombre-ayuda nombre-error"></span>
+          <span class="campo__ayuda" id="nombre-ayuda">Lo ven todas las personas con las que chateas.</span>
+          <span class="campo__error" id="nombre-error" role="alert"></span>
+        </div>
+
+        <div class="campo">
+          <label class="campo__etiqueta" for="usuario">@usuario</label>
+          <span class="campo__control"><span aria-hidden="true">@</span><input id="usuario" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="24" required aria-describedby="usuario-ayuda usuario-error"></span>
+          <span class="campo__ayuda" id="usuario-ayuda">Con tu @usuario te encuentran sin conocer tu número.</span>
+          <span class="campo__error" id="usuario-error" role="alert"></span>
+        </div>
+
+        <div class="campo">
+          <span class="campo__cabecera"><label class="campo__etiqueta" for="descripcion">Descripción</label>
+            <button type="button" class="chip-nivel" data-dato="descripcion"></button></span>
+          <span class="campo__control"><textarea id="descripcion" name="descripcion" rows="2" maxlength="150" aria-describedby="descripcion-contador"></textarea></span>
+          <span class="campo__ayuda" id="descripcion-contador" aria-live="polite"></span>
+        </div>
+
+        <div class="campo">
+          <span class="campo__cabecera"><label class="campo__etiqueta" for="correo">Correo</label>
+            <button type="button" class="chip-nivel" data-dato="correo"></button></span>
+          <span class="campo__control"><input id="correo" name="correo" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="correo-ayuda correo-error"></span>
+          <span class="campo__ayuda" id="correo-ayuda"></span>
+          <span class="campo__error" id="correo-error" role="alert"></span>
+        </div>
+
+        <div class="campo">
+          <span class="campo__cabecera"><label class="campo__etiqueta" for="linkedin">LinkedIn</label>
+            <button type="button" class="chip-nivel" data-dato="linkedin"></button></span>
+          <span class="campo__control"><input id="linkedin" name="linkedin" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="linkedin.com/in/tu-nombre" aria-describedby="linkedin-ayuda linkedin-error"></span>
+          <span class="campo__ayuda" id="linkedin-ayuda"></span>
+          <span class="campo__error" id="linkedin-error" role="alert"></span>
+        </div>
+
+        <div class="campo" id="campo-web" hidden>
+          <span class="campo__cabecera"><label class="campo__etiqueta" for="web">Web o portafolio</label>
+            <button type="button" class="chip-nivel" data-dato="web"></button></span>
+          <span class="campo__control"><input id="web" name="web" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="tusitio.com" aria-describedby="web-ayuda web-error"></span>
+          <span class="campo__ayuda" id="web-ayuda"></span>
+          <span class="campo__error" id="web-error" role="alert"></span>
+        </div>
+        <button type="button" class="enlace enlace--icono" id="agregar-web"><span data-icono="mas"></span>Agregar web o portafolio</button>
+      </form>
+
+      <p class="nota">Tu número no aparece en tu perfil. Elige quién lo ve en <a href="privacidad-dato.html#telefono">Privacidad de mi perfil</a>.</p>
+    </main>
+  </div>
+
+  <script src="js/gestos/nucleo.js"></script>
+  <script src="js/ui/componentes.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/ui/visibilidad.js"></script>
+  <script src="js/pantallas/comun.js"></script>
+  <script src="js/pantallas/editar-perfil.js"></script>
+</body>
+</html>
