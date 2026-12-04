@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Así te ven (P04) · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
+  <title>Así te ven · Signal Inicio Seguro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/gestos.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body>
+  <div class="app">
+    <header class="barra-superior">
+      <a class="boton-icono" href="index.html" aria-label="Volver" data-icono="atras"></a>
+      <h1>Así te ven</h1>
+      <span style="width:48px" aria-hidden="true"></span>
+    </header>
+
+    <main class="contenido">
+      <p class="nota" style="font-size:1rem;color:inherit">Mira tu perfil como lo vería otra persona.</p>
+
+      <div class="segmentado" role="tablist" aria-label="Ver mi perfil como">
+        <button type="button" role="tab" data-vista="contacto" aria-selected="false" aria-controls="previa">Contacto</button>
+        <button type="button" role="tab" data-vista="desconocido" aria-selected="true" aria-controls="previa">Desconocido</button>
+        <button type="button" role="tab" data-vista="familia" aria-selected="false" aria-controls="previa">Familia</button>
+      </div>
+
+      <!-- Vista previa: se actualiza al instante al cambiar un dato (HU04) -->
+      <section class="vista-previa" id="previa" role="tabpanel" aria-live="polite" aria-label="Vista previa del perfil"></section>
+
+      <div id="pistas"></div>
+
+      <!-- G2: cada fila se puede mantener pulsada -->
+      <section class="panel-datos" aria-labelledby="titulo-datos">
+        <h2 id="titulo-datos"><span data-icono="ojo"></span><span id="titulo-datos-texto">Lo que ve un desconocido</span></h2>
+        <ul class="datos" id="datos"></ul>
+      </section>
+
+      <p class="nota" style="text-align:center">Es solo una vista previa: nadie recibe un aviso.</p>
+      <a class="boton boton--bloque" style="display:grid;place-items:center;text-decoration:none" href="#">Ajustar privacidad</a>
+    </main>
+  </div>
+
+  <script src="js/gestos/nucleo.js"></script>
+  <script src="js/gestos/mantener.js"></script>
+  <script src="js/ui/componentes.js"></script>
+  <script src="js/pantallas/comun.js"></script>
+  <script src="js/pantallas/asi-te-ven.js"></script>
+</body>
+</html>

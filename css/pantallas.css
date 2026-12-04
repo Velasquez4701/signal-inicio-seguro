@@ -1,0 +1,96 @@
+/* =========================================================
+   Signal Inicio Seguro · TB2 · pantallas.css
+   Estilos propios de cada pantalla (N08 Solicitudes, P04 Así te ven).
+   ========================================================= */
+
+.boton-texto {
+  min-height: 44px; padding: 0 var(--esp-2);
+  border: 0; background: transparent; cursor: pointer;
+  color: inherit; font-weight: 700; text-decoration: underline;
+}
+
+.avatar {
+  flex: none; display: grid; place-items: center;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--color-chip); color: var(--color-texto-2);
+}
+.avatar svg { width: 26px; height: 26px; }
+
+/* ---------- N08 Solicitudes ---------- */
+.lista-solicitudes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--esp-4); }
+.solicitud .deslizable__frente { padding: var(--esp-4); display: flex; flex-direction: column; gap: var(--esp-3); }
+.solicitud__cabecera { display: flex; align-items: center; gap: var(--esp-3); }
+.solicitud__nombre { margin: 0; font-size: var(--texto-lg); }
+.solicitud__meta { margin: 0; color: var(--color-texto-2); font-size: var(--texto-sm); }
+.solicitud__mensaje { margin: 0; }
+.solicitud__acciones { display: flex; gap: var(--esp-3); }
+.solicitud__acciones .boton { flex: 1; }
+
+.actualizado { text-align: center; }
+
+.error-conexion {
+  display: flex; align-items: center; gap: var(--esp-3);
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--radio);
+  background: var(--color-peligro-suave); color: var(--color-texto);
+  font-size: var(--texto-sm);
+}
+.error-conexion[hidden] { display: none; }
+.error-conexion svg { width: 22px; height: 22px; color: var(--color-peligro); }
+.error-conexion span:nth-child(2) { flex: 1; }
+
+/* ---------- P04 Así te ven ---------- */
+.vista-previa {
+  display: flex; flex-direction: column; align-items: center; gap: var(--esp-1);
+  padding: var(--esp-5) var(--esp-4);
+  border: 1px solid var(--color-borde); border-radius: var(--radio);
+  background: var(--color-superficie); text-align: center;
+}
+.vista-previa__foto {
+  display: grid; place-items: center;
+  width: 84px; height: 84px; border-radius: 50%;
+  background: var(--color-primario-suave); color: var(--color-primario);
+  font-size: 1.5rem; font-weight: 700;
+}
+.vista-previa__foto--real {
+  background: linear-gradient(135deg, #F6B26B, #E06666 55%, #8E7CC3);
+  color: #fff;
+}
+.vista-previa h2 { margin: var(--esp-2) 0 0; font-size: var(--texto-xl); }
+.vista-previa__usuario { margin: 0; color: var(--color-texto-2); }
+.vista-previa__extra { margin: var(--esp-2) 0 0; font-size: var(--texto-sm); }
+.vista-previa__nota { display: flex; align-items: center; gap: var(--esp-2); margin: var(--esp-3) 0 0; font-size: var(--texto-sm); color: var(--color-texto-2); }
+.vista-previa__nota svg { width: 18px; height: 18px; }
+
+.panel-datos {
+  padding: var(--esp-4);
+  border-radius: var(--radio);
+  background: var(--color-chip);
+}
+.panel-datos h2 { display: flex; align-items: center; gap: var(--esp-2); margin: 0 0 var(--esp-2); font-size: var(--texto-lg); }
+.panel-datos h2 svg { width: 24px; height: 24px; }
+.datos { list-style: none; margin: 0; padding: 0; }
+.dato {
+  display: flex; align-items: center; gap: var(--esp-3);
+  min-height: 60px; padding: var(--esp-2) var(--esp-2);
+  border-bottom: 1px solid var(--color-borde);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.dato:last-child { border-bottom: 0; }
+.dato > svg { width: 22px; height: 22px; flex: none; }
+.dato__nombre { flex: 1; }
+.dato__nombre small { color: var(--color-texto-2); font-weight: 600; }
+.dato[data-visible="true"] .dato__nombre small { color: var(--color-exito); }
+.nivel {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0 var(--esp-3);
+  border: 0; border-radius: var(--radio-pill);
+  background: var(--color-primario-suave); color: var(--color-primario);
+  font-weight: 600; cursor: pointer;
+}
+.nivel svg { width: 18px; height: 18px; }
+.nivel[data-nivel="nadie"] { background: transparent; color: var(--color-texto-2); }
+.dato--cambiado { animation: destello 900ms var(--curva); }
+@keyframes destello { 0% { background: var(--color-primario-suave); } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .dato--cambiado { animation: none; } }
