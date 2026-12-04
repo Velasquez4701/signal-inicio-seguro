@@ -1,0 +1,117 @@
+/* =========================================================
+   Signal Inicio Seguro · TB2 · componentes.css
+   Aviso con Deshacer, hoja inferior, pista de gesto, tarjetas.
+   ========================================================= */
+
+/* ---------- Aviso (snackbar) ---------- */
+.aviso {
+  position: fixed; left: 50%; bottom: var(--esp-5); z-index: 30;
+  width: min(408px, calc(100% - 32px));
+  display: flex; align-items: center; gap: var(--esp-3);
+  padding: var(--esp-3) var(--esp-3) var(--esp-3) var(--esp-4);
+  border-radius: 14px;
+  background: #1E2129; color: #fff;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  transform: translate(-50%, 140%);
+  transition: transform var(--dur-media) var(--curva);
+}
+.aviso--visible { transform: translate(-50%, 0); }
+.aviso__texto { flex: 1; font-size: var(--texto-sm); }
+.aviso__accion {
+  min-height: 44px; padding: 0 var(--esp-3);
+  border: 0; border-radius: 10px; background: transparent;
+  color: #A9C1FF; font-weight: 700; cursor: pointer;
+}
+
+/* ---------- Hoja inferior ---------- */
+.hoja-fondo {
+  position: fixed; inset: 0; z-index: 20;
+  background: rgba(10, 12, 16, .45);
+  opacity: 0; transition: opacity var(--dur-media);
+}
+.hoja-fondo--visible { opacity: 1; }
+.hoja {
+  position: fixed; left: 50%; bottom: 0; z-index: 21;
+  width: min(440px, 100%);
+  max-height: 88dvh; overflow: auto;
+  padding: var(--esp-3) var(--esp-5) var(--esp-6);
+  border-radius: 24px 24px 0 0;
+  background: var(--color-superficie);
+  transform: translate(-50%, 100%);
+  transition: transform var(--dur-media) var(--curva);
+  text-align: center;
+}
+.hoja--visible { transform: translate(-50%, 0); }
+.hoja__asa { width: 40px; height: 5px; margin: 0 auto var(--esp-4); border-radius: 3px; background: var(--color-borde); }
+.hoja__icono {
+  display: grid; place-items: center;
+  width: 64px; height: 64px; margin: 0 auto var(--esp-3);
+  border-radius: 50%;
+}
+.hoja__icono svg { width: 30px; height: 30px; }
+.hoja__icono--peligro { background: var(--color-peligro-suave); color: var(--color-peligro); }
+.hoja__icono--neutro { background: var(--color-primario-suave); color: var(--color-primario); }
+.hoja__titulo { margin: 0 0 var(--esp-2); font-size: var(--texto-xl); }
+.hoja__texto { margin: 0 0 var(--esp-4); color: var(--color-texto-2); }
+.hoja__cuerpo { display: flex; flex-direction: column; gap: var(--esp-3); text-align: left; }
+
+/* Selector de visibilidad (cp_selector-visibilidad) dentro de la hoja */
+.opciones-visibilidad { display: flex; flex-direction: column; gap: var(--esp-2); margin: 0; padding: 0; border: 0; }
+.opcion-visibilidad {
+  display: flex; align-items: center; gap: var(--esp-3);
+  min-height: 56px; padding: var(--esp-2) var(--esp-4);
+  border: 2px solid var(--color-borde); border-radius: 14px;
+  background: var(--color-superficie); cursor: pointer; text-align: left; width: 100%;
+}
+.opcion-visibilidad svg { width: 22px; height: 22px; flex: none; color: var(--color-primario); }
+.opcion-visibilidad span { flex: 1; }
+.opcion-visibilidad small { display: block; color: var(--color-texto-2); font-size: var(--texto-sm); }
+.opcion-visibilidad[aria-checked="true"] { border-color: var(--color-primario); background: var(--color-primario-suave); }
+
+/* ---------- Pista de gesto ---------- */
+.pista {
+  display: flex; align-items: center; gap: var(--esp-2);
+  padding: var(--esp-2) var(--esp-2) var(--esp-2) var(--esp-4);
+  border: 1px dashed var(--color-primario);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  font-size: var(--texto-sm);
+}
+.pista__texto { flex: 1; }
+.pista kbd {
+  font: inherit; font-weight: 700; color: var(--color-primario);
+}
+
+/* ---------- Estado vacío (E07) ---------- */
+.vacio {
+  padding: var(--esp-6) var(--esp-5);
+  border: 2px dashed var(--color-borde); border-radius: var(--radio);
+  text-align: center; color: var(--color-texto-2);
+}
+.vacio__icono {
+  display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto var(--esp-3);
+  border-radius: 50%; background: var(--color-chip); color: var(--color-texto);
+}
+.vacio__icono svg { width: 26px; height: 26px; }
+.vacio h2 { margin: 0 0 var(--esp-2); font-size: var(--texto-lg); color: var(--color-texto); }
+.vacio p { margin: 0; }
+
+/* ---------- Chips ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: var(--esp-2); margin: 0; padding: 0; list-style: none; }
+.chip {
+  padding: 4px 12px; border-radius: var(--radio-pill);
+  background: var(--color-chip); font-size: var(--texto-sm); color: var(--color-texto-2);
+}
+.chip--nueva { background: var(--color-primario); color: #fff; font-weight: 700; }
+@media (prefers-color-scheme: dark) { .chip--nueva { color: #0F1115; } }
+
+/* ---------- Barra de demostración (solo prototipo) ---------- */
+.demo {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2);
+  padding: var(--esp-2) var(--esp-4);
+  background: #FFF7DB; color: #5C4400;
+  font-size: var(--texto-sm);
+}
+.demo label { display: inline-flex; align-items: center; gap: var(--esp-2); min-height: 44px; cursor: pointer; }
+.demo input { width: 20px; height: 20px; }
+@media (prefers-color-scheme: dark) { .demo { background: #3A3112; color: #FFE7A3; } }
