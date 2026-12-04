@@ -18,6 +18,8 @@ La app abre directo en el recorrido real: la primera vez en la Bienvenida y desp
 | `chats.html` | Chats con tarjetas «Empezar» (N06) | HU01, HU06, HU07 | |
 | `ajustes.html` | Ajustes con buscador (N01, N11) | HU02, HU03, HU06, HU09 | |
 | `privacidad.html` | Privacidad (N07) | HU03, HU04, HU07 | |
+| `editar-perfil.html` | Editar perfil, salir sin guardar y guardado con Deshacer (P02, E01, E02) | HU02 | |
+| `privacidad-dato.html` | Privacidad de mi perfil, con listas propias (P03) | HU03 | |
 | `asi-te-ven.html` | Así te ven (P04) | HU03, HU04 | G2 mantener pulsado |
 | `solicitudes.html` | Solicitudes (N08) | HU07, HU10 | G1 deslizar · G3 tirar para actualizar |
 | `llamadas.html`, `historias.html` | Pestañas de la barra inferior (N12, N13) | | |
