@@ -1,0 +1,169 @@
+/* =========================================================
+   Signal Inicio Seguro · TB2 · base.css
+   Tokens de la guía de estilo (Figma, pág. 02) y estilos comunes.
+   ========================================================= */
+
+:root {
+  /* Color (contraste AA verificado en la guía de estilo) */
+  --color-primario: #1F4FD1;
+  --color-primario-suave: #E8EEFC;
+  --color-peligro: #B42318;
+  --color-peligro-suave: #FDE8E7;
+  --color-exito: #157F3D;
+  --color-exito-suave: #E4F4EA;
+  --color-texto: #16181D;
+  --color-texto-2: #4B5260;
+  --color-borde: #D5D9E0;
+  --color-fondo: #F3F4F6;
+  --color-superficie: #FFFFFF;
+  --color-chip: #E9ECF2;
+  --color-foco: #1F4FD1;
+
+  /* Tipografía */
+  --fuente: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --texto-base: 1rem;      /* 16 px mínimo para lectura */
+  --texto-sm: 0.875rem;
+  --texto-lg: 1.125rem;
+  --texto-xl: 1.375rem;
+
+  /* Espaciado y forma */
+  --esp-1: 4px; --esp-2: 8px; --esp-3: 12px; --esp-4: 16px; --esp-5: 24px; --esp-6: 32px;
+  --radio: 16px;
+  --radio-pill: 999px;
+  --toque-min: 48px;       /* área táctil mínima (Material / WCAG 2.5.8) */
+
+  /* Movimiento */
+  --dur-corta: 160ms;
+  --dur-media: 260ms;
+  --curva: cubic-bezier(.2, .8, .2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primario: #8FB0FF;
+    --color-primario-suave: #1D2A4D;
+    --color-peligro: #FF8A80;
+    --color-peligro-suave: #3B1D1B;
+    --color-exito: #6FD39A;
+    --color-exito-suave: #173323;
+    --color-texto: #F2F4F8;
+    --color-texto-2: #B7BDC9;
+    --color-borde: #3A3F4A;
+    --color-fondo: #0F1115;
+    --color-superficie: #1A1D23;
+    --color-chip: #2A2E37;
+    --color-foco: #8FB0FF;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-corta: 1ms; --dur-media: 1ms; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  font-size: var(--texto-base);
+  line-height: 1.45;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  min-height: 100dvh;
+}
+
+button { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Estructura de pantalla (contenedor tipo app) ---------- */
+.app {
+  max-width: 440px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-fondo);
+}
+
+.barra-superior {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; gap: var(--esp-3);
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+}
+.barra-superior h1 {
+  flex: 1; margin: 0; text-align: center;
+  font-size: var(--texto-lg); font-weight: 700;
+}
+.boton-icono {
+  display: inline-grid; place-items: center;
+  width: var(--toque-min); height: var(--toque-min);
+  border: 0; border-radius: 50%;
+  background: var(--color-chip); cursor: pointer; text-decoration: none; color: var(--color-texto);
+}
+.boton-icono svg { width: 22px; height: 22px; }
+.boton-icono--fantasma { background: transparent; }
+
+.contenido {
+  flex: 1;
+  padding: var(--esp-4);
+  display: flex; flex-direction: column; gap: var(--esp-4);
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  min-height: var(--toque-min);
+  padding: 0 var(--esp-5);
+  border-radius: var(--radio-pill);
+  border: 2px solid var(--color-primario);
+  background: transparent; color: var(--color-primario);
+  font-weight: 600; cursor: pointer;
+}
+.boton--primario { background: var(--color-primario); color: #fff; }
+.boton--peligro { background: var(--color-peligro); border-color: var(--color-peligro); color: #fff; }
+.boton--bloque { width: 100%; }
+@media (prefers-color-scheme: dark) {
+  .boton--primario, .boton--peligro { color: #0F1115; }
+}
+
+/* ---------- Avisos informativos ---------- */
+.aviso-info {
+  display: flex; gap: var(--esp-3);
+  padding: var(--esp-4);
+  border-radius: var(--radio);
+  background: var(--color-primario-suave);
+  font-size: var(--texto-sm);
+}
+.aviso-info svg { flex: none; width: 22px; height: 22px; }
+
+/* ---------- Pestañas segmentadas ---------- */
+.segmentado {
+  display: flex; gap: var(--esp-1);
+  padding: var(--esp-1);
+  border-radius: var(--radio);
+  background: var(--color-chip);
+}
+.segmentado button {
+  flex: 1; min-height: 44px;
+  border: 2px solid transparent; border-radius: 12px;
+  background: transparent; font-weight: 600; color: var(--color-texto-2); cursor: pointer;
+}
+.segmentado button[aria-selected="true"] {
+  background: var(--color-superficie); color: var(--color-texto);
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+}
+
+.nota { font-size: var(--texto-sm); color: var(--color-texto-2); margin: 0; }
+.nota a { color: var(--color-primario); font-weight: 600; }
