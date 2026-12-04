@@ -9,11 +9,20 @@ Concepto académico, no afiliado a Signal. Todos los datos son de ejemplo y fict
 - **Local, con recarga automática:** abrir la carpeta en Visual Studio Code y usar la extensión Live Server (el proyecto la recomienda al abrirlo).
 - **Probar los gestos en la laptop:** F12 → modo dispositivo (Ctrl + Mayús + M) para usar el "dedo" del navegador; con el ratón también funciona.
 
-## Pantallas y gestos
-| Pantalla | Gesto |
-|---|---|
-| `solicitudes.html` (N08) | G1 deslizar tarjeta (→ aceptar, ← bloquear y reportar) · G3 tirar para actualizar |
-| `asi-te-ven.html` (P04) | G2 mantener pulsado un dato para cambiar quién lo ve |
+## Pantallas
+La app abre directo en el recorrido real: la primera vez en la Bienvenida y después en Chats. Los códigos de pantalla e historia (P01, HU01…) solo se usan en el informe y en los comentarios del código, nunca en la interfaz.
+
+| Archivo | Pantalla (código del informe) | HU | Gesto |
+|---|---|---|---|
+| `bienvenida.html` | Bienvenida (P01) | HU01 | |
+| `chats.html` | Chats con tarjetas «Empezar» (N06) | HU01, HU06, HU07 | |
+| `ajustes.html` | Ajustes con buscador (N01, N11) | HU02, HU03, HU06, HU09 | |
+| `privacidad.html` | Privacidad (N07) | HU03, HU04, HU07 | |
+| `asi-te-ven.html` | Así te ven (P04) | HU03, HU04 | G2 mantener pulsado |
+| `solicitudes.html` | Solicitudes (N08) | HU07, HU10 | G1 deslizar · G3 tirar para actualizar |
+| `llamadas.html`, `historias.html` | Pestañas de la barra inferior (N12, N13) | | |
+
+Lo que la persona elige en una pantalla se ve en las demás: `js/estado.js` guarda el estado (como las variables del prototipo de Figma) y «Ajustes › Reiniciar la demo» lo devuelve al inicio.
 
 Ficha completa para el informe: [docs/gestos.md](docs/gestos.md). Capturas: `docs/capturas/`.
 
