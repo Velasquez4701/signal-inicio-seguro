@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Mi código QR · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
+  <title>Mi código QR · Signal Inicio Seguro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body>
+  <div class="app">
+    <header class="barra-superior">
+      <a class="boton-icono" href="ajustes.html" data-volver aria-label="Volver" data-icono="atras"></a>
+      <h1>Mi código QR</h1>
+      <span style="width:48px" aria-hidden="true"></span>
+    </header>
+
+    <main class="contenido">
+      <section class="tarjeta-qr" aria-labelledby="qr-nombre">
+        <div class="tarjeta-qr__perfil">
+          <span class="avatar avatar--iniciales" id="qr-iniciales">LR</span>
+          <span><strong id="qr-nombre">Lucía Ramos</strong><small id="qr-usuario">@lucia.r27</small></span>
+        </div>
+        <div class="tarjeta-qr__codigo" id="codigo" role="img" aria-label="Código QR con tu @usuario">
+          <span class="cargando" role="status"><span class="cargando__giro" aria-hidden="true"></span>Generando tu código…</span>
+        </div>
+        <p class="tarjeta-qr__nota"><span data-icono="candado"></span>Tu número de teléfono no se comparte</p>
+      </section>
+
+      <div class="acciones-par">
+        <button type="button" class="boton boton--primario" id="compartir">Compartir enlace</button>
+        <button type="button" class="boton" id="copiar">Copiar enlace</button>
+      </div>
+      <p class="nota texto-centrado" id="enlace" style="word-break:break-all"></p>
+
+      <button type="button" class="enlace enlace--icono" id="escanear" style="align-self:center"><span data-icono="escanear"></span>Escanear un código QR</button>
+
+      <button type="button" class="tarjeta-perfil" id="invitar">
+        <span class="avatar" data-icono="grupo"></span>
+        <span class="fila__texto"><strong>Invitar a mi grupo</strong><small>Envía un enlace a tu grupo de estudio o familia.</small></span>
+        <span class="fila__chevron" data-icono="chevron"></span>
+      </button>
+    </main>
+  </div>
+
+  <script src="js/gestos/nucleo.js"></script>
+  <script src="js/ui/componentes.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/pantallas/comun.js"></script>
+  <script src="js/pantallas/qr.js"></script>
+</body>
+</html>
