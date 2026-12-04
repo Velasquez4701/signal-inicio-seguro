@@ -1,0 +1,89 @@
+/* =========================================================
+   Signal Inicio Seguro · TB2 · gestos.css
+   Retroalimentación visual de los 3 gestos.
+   ========================================================= */
+
+/* ---------- G1 · Deslizar tarjeta ---------- */
+.deslizable {
+  position: relative;
+  border-radius: var(--radio);
+  overflow: hidden;
+  touch-action: pan-y;            /* el navegador conserva el scroll vertical */
+  user-select: none; -webkit-user-select: none;
+  --progreso: 0;
+}
+.deslizable__frente {
+  position: relative; z-index: 1;
+  background: var(--color-superficie);
+  border: 2px solid var(--color-primario);
+  border-radius: var(--radio);
+  will-change: transform;
+}
+.deslizable--arrastrando .deslizable__frente { box-shadow: 0 10px 24px rgba(0,0,0,.15); cursor: grabbing; }
+
+.deslizable__fondo {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; gap: var(--esp-2);
+  padding: 0 var(--esp-5);
+  font-weight: 700; color: #fff;
+  opacity: 0;
+}
+.deslizable__fondo svg {
+  width: 28px; height: 28px;
+  transform: scale(calc(.6 + var(--progreso) * .5));
+  transition: transform 80ms;
+}
+.deslizable__fondo--derecha { justify-content: flex-start; background: var(--color-exito); }
+.deslizable__fondo--izquierda { justify-content: flex-end; background: var(--color-peligro); }
+.deslizable[data-direccion="derecha"] .deslizable__fondo--derecha,
+.deslizable[data-direccion="izquierda"] .deslizable__fondo--izquierda { opacity: calc(.55 + var(--progreso) * .45); }
+/* Sin armar: texto "Suelta para…" oculto; armado: se muestra */
+.deslizable__fondo .listo { display: none; }
+.deslizable[data-listo="true"] .deslizable__fondo .listo { display: inline; }
+.deslizable[data-listo="true"] .deslizable__fondo .previo { display: none; }
+@media (prefers-color-scheme: dark) {
+  .deslizable__fondo { color: #0F1115; }
+}
+
+/* ---------- G2 · Mantener pulsado ---------- */
+.mantenible {
+  position: relative;
+  user-select: none; -webkit-user-select: none;
+  -webkit-touch-callout: none;    /* sin menú nativo de iOS */
+  transition: transform var(--dur-corta), background-color var(--dur-corta);
+}
+.mantenible::after {               /* barra que se llena mientras se mantiene */
+  content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 0;
+  background: var(--color-primario); border-radius: 2px;
+}
+.mantenible[data-pulsando="true"] { transform: scale(.98); background: var(--color-primario-suave); }
+.mantenible[data-pulsando="true"]::after { width: 100%; transition: width var(--duracion-pulsar, 500ms) linear; }
+.mantenible[data-activado="true"] { animation: rebote 360ms var(--curva); }
+@keyframes rebote { 0% { transform: scale(.97); } 60% { transform: scale(1.02); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .mantenible[data-activado="true"] { animation: none; }
+}
+
+/* ---------- G3 · Tirar para actualizar ---------- */
+.zona-refrescar { position: relative; overscroll-behavior-y: contain; }
+.refrescar {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 0;
+  display: flex; align-items: center; justify-content: center; gap: var(--esp-2);
+  height: 56px;
+  color: var(--color-texto-2); font-size: var(--texto-sm); font-weight: 600;
+  opacity: 0; pointer-events: none;
+  transform: translateY(-56px);
+}
+.refrescar__icono {
+  display: grid; place-items: center; width: 36px; height: 36px;
+  border-radius: 50%; background: var(--color-superficie); color: var(--color-primario);
+  box-shadow: 0 2px 6px rgba(0,0,0,.12);
+}
+.refrescar__icono svg { width: 20px; height: 20px; transform: rotate(var(--giro, 0deg)); transition: transform 120ms; }
+.zona-refrescar[data-estado="actualizando"] .refrescar__icono svg { animation: girar .8s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.zona-refrescar__contenido { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--esp-4); }
+
+/* Botón visible de actualizar: gira mientras busca (misma acción que el gesto) */
+[data-estado="actualizando"] ~ * .boton-actualizar svg,
+.boton-actualizar[aria-busy="true"] svg { animation: girar .8s linear infinite; }
