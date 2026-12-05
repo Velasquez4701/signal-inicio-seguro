@@ -114,6 +114,10 @@
 }
 .demo label { display: inline-flex; align-items: center; gap: var(--esp-2); min-height: 44px; cursor: pointer; }
 .demo input { width: 20px; height: 20px; }
+/* En el celular de la página de presentación no se muestran (siguen en Ajustes) */
+.en-presentacion .demo { display: none; }
+html.en-presentacion { scrollbar-width: none; }
+html.en-presentacion::-webkit-scrollbar { display: none; }
 @media (prefers-color-scheme: dark) { .demo { background: #3A3112; color: #FFE7A3; } }
 
 /* =========================================================

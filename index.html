@@ -8,9 +8,15 @@
   <!-- La app abre directo en el recorrido real: la primera vez en la
        Bienvenida y después en Chats, como en el prototipo de Figma.
        Los códigos de pantalla e historia (P01, HU01…) solo van en el
-       informe y en los comentarios del código, nunca en la interfaz. -->
+       informe y en los comentarios del código, nunca en la interfaz.
+       En una pantalla grande (laptop o proyector) abre primero la
+       página de presentación, con la app dentro de un celular;
+       «index.html?app» abre la app a pantalla completa. -->
   <script>
     (function () {
+      var grande = window.self === window.top && location.search.indexOf('app') === -1 &&
+        window.matchMedia && window.matchMedia('(min-width: 1024px)').matches;
+      if (grande) { location.replace('presentacion.html'); return; }
       var destino = 'bienvenida.html';
       try {
         var e = JSON.parse(localStorage.getItem('sis:estado:v1') || 'null');
