@@ -41,7 +41,7 @@
         <h1 id="titulo" class="aparece" style="--i:2">Signal<br>Inicio<br>Seguro<span class="punto" aria-hidden="true">.</span></h1>
         <p class="frase aparece" style="--i:3">Configura tu perfil y tu privacidad desde el primer día, sin mostrar tu número y sin perderte en los ajustes.</p>
         <div class="acciones aparece" style="--i:4">
-          <button type="button" class="btn btn--pri" data-pantalla="index.html">Probar la demo
+          <button type="button" class="btn btn--pri" data-pantalla="bienvenida.html" data-reiniciar>Probar la demo
             <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
           </button>
           <a class="btn btn--sec" href="#proceso">Ver cómo lo hicimos <span aria-hidden="true">↓</span></a>
@@ -66,7 +66,7 @@
         </div>
         <div class="telefono__isla" aria-hidden="true"></div>
         <div class="telefono__app" id="app-marco">
-          <iframe id="app" src="solicitudes.html" title="Prototipo de Signal Inicio Seguro"></iframe>
+          <iframe id="app" data-inicio="bienvenida.html" title="Prototipo de Signal Inicio Seguro"></iframe>
         </div>
         <div class="telefono__inicio" aria-hidden="true"></div>
       </div>
@@ -74,7 +74,7 @@
 
     <div class="gestos" id="gestos">
       <h2 class="gestos__titulo aparece" style="--i:4">Prueba los gestos</h2>
-      <button type="button" class="vidrio aparece" style="--i:5" data-pantalla="solicitudes.html" aria-pressed="true">
+      <button type="button" class="vidrio aparece" style="--i:5" data-pantalla="solicitudes.html" aria-pressed="false">
         <span class="vidrio__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M15 7l5 5-5 5M9 7l-5 5 5 5"/></svg></span>
         <span class="vidrio__texto"><b>Deslizar</b><span>Acepta o bloquea una solicitud con un movimiento.</span></span>
         <span class="vidrio__ir" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
@@ -89,7 +89,7 @@
         <span class="vidrio__texto"><b>Tirar para actualizar</b><span>Trae las solicitudes nuevas desde arriba.</span></span>
         <span class="vidrio__ir" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
-      <p class="gestos__nota aparece" style="--i:8">Toca una tarjeta y el celular va a esa pantalla. Con el ratón también funcionan los gestos.</p>
+      <p class="gestos__nota aparece" style="--i:8">Toca una tarjeta y el celular va a esa pantalla. «Probar la demo» vuelve a empezar el recorrido desde la bienvenida.</p>
     </div>
     <span class="esquina esquina--arriba" aria-hidden="true">+</span>
     <span class="esquina esquina--abajo" aria-hidden="true">+</span>

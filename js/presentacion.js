@@ -5,6 +5,9 @@
      fundido y quedan resaltadas.
    - La app avisa qué pantalla está abierta (comun.js) y aquí se
      resalta la tarjeta que corresponde.
+   - El celular empieza siempre en la Bienvenida con la demo en su
+     estado inicial, como al reiniciar el prototipo de Figma, para que
+     el recorrido siga su orden (Bienvenida → Chats → …).
    - Los bloques de «Cómo lo hicimos» aparecen al bajar. */
 (function () {
   'use strict';
@@ -24,6 +27,19 @@
   ajustar();
   window.addEventListener('resize', ajustar);
 
+  /* Deja la demo como recién abierta (mismo efecto que «Ajustes ›
+     Reiniciar la demo»). */
+  function reiniciarDemo() {
+    try {
+      localStorage.removeItem('sis:estado:v1');
+      Object.keys(localStorage).forEach(function (k) { if (k.indexOf('pista:') === 0) localStorage.removeItem(k); });
+      sessionStorage.removeItem('sis:aviso');
+      sessionStorage.removeItem('sis:sinConexion');
+    } catch (e) { /* sin almacenamiento: la app ya empieza en su estado inicial */ }
+  }
+  reiniciarDemo();
+  app.src = app.dataset.inicio;
+
   function marcar(tarjeta) {
     tarjetas.forEach(function (t) { t.setAttribute('aria-pressed', String(t === tarjeta)); });
   }
@@ -39,6 +55,7 @@
 
   document.querySelectorAll('[data-pantalla]').forEach(function (b) {
     b.addEventListener('click', function () {
+      if (b.hasAttribute('data-reiniciar')) reiniciarDemo();
       irA(b.dataset.pantalla, b.classList.contains('vidrio') ? b : null);
       if (!b.classList.contains('vidrio')) app.focus();
     });
