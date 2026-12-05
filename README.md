@@ -7,6 +7,7 @@ Concepto académico, no afiliado a Signal. Todos los datos son de ejemplo y fict
 - **En línea (celular o laptop):** https://velasquez4701.github.io/signal-inicio-seguro/
 - **Local, rápido:** doble clic en `index.html` (no necesita servidor).
 - **Local, con recarga automática:** abrir la carpeta en Visual Studio Code y usar la extensión Live Server (el proyecto la recomienda al abrirlo).
+- **En la laptop o el proyector:** `index.html` abre una página de presentación con la app real dentro de un celular, las tarjetas de los 3 gestos y la sección «Cómo lo hicimos». Para abrir la app a pantalla completa: `index.html?app`. En el celular la app se abre directo, sin marco.
 - **Probar los gestos en la laptop:** F12 → modo dispositivo (Ctrl + Mayús + M) para usar el "dedo" del navegador; con el ratón también funciona.
 
 ## Pantallas
@@ -29,6 +30,7 @@ La app abre directo en el recorrido real: la primera vez en la Bienvenida y desp
 | `alerta.html` | Alerta de posible estafa en el chat, ocultar con confirmación (P08) | HU08, HU10 | |
 | `bloqueo-hecho.html` | Resultado del bloqueo con Deshacer y reporte pendiente sin conexión (P10, E08) | HU10 | |
 | `bloqueados.html` | Personas bloqueadas, desbloquear con Deshacer (N10) | HU10 | |
+| `presentacion.html` | Página de presentación para pantallas grandes (no es pantalla de la app) | | Tarjetas que llevan a cada gesto |
 | `llamadas.html`, `historias.html` | Pestañas de la barra inferior (N12, N13) | | |
 
 Lo que la persona elige en una pantalla se ve en las demás: `js/estado.js` guarda el estado (como las variables del prototipo de Figma) y «Ajustes › Reiniciar la demo» lo devuelve al inicio. La casilla «Simular sin conexión» de la demo se mantiene al cambiar de pantalla, para probar el reporte pendiente sin apagar el wifi.

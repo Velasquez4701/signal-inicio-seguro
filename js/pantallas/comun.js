@@ -62,6 +62,15 @@
   });
 
   var pagina = location.pathname.split('/').pop() || 'index.html';
+
+  /* Dentro del celular de la página de presentación (escritorio):
+     se ocultan las opciones de la demo (siguen en Ajustes) y se avisa
+     a la página qué pantalla está abierta para resaltar su tarjeta. */
+  if (window.self !== window.top) {
+    document.documentElement.classList.add('en-presentacion');
+    try { window.parent.postMessage({ tipo: 'sis:pantalla', pagina: pagina }, '*'); } catch (e) { /* */ }
+  }
+
   document.querySelectorAll('.barra-pestanas a').forEach(function (a) {
     if (a.getAttribute('href') === pagina) a.setAttribute('aria-current', 'page');
   });

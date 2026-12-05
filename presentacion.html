@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Signal Inicio Seguro · prototipo académico (UPC), no afiliado a Signal">
+  <title>Signal Inicio Seguro · Presentación</title>
+  <!-- Página de presentación para pantallas grandes: la app real va
+       dentro de un celular. En pantallas angostas (celular real) se
+       abre la app a pantalla completa. -->
+  <script>
+    if (window.matchMedia('(max-width: 1023px)').matches) location.replace('index.html?app');
+    document.documentElement.classList.add('js');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/presentacion.css">
+</head>
+<body>
+  <a class="saltar" href="#demo">Ir a la demo</a>
+
+  <section class="hero" aria-labelledby="titulo">
+    <div class="hero__azul" aria-hidden="true"></div>
+
+    <div class="hero__texto">
+      <nav class="nav aparece" style="--i:0" aria-label="Secciones">
+        <a class="marca" href="#">
+          <span class="marca__logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></span>
+          Signal Inicio Seguro
+        </a>
+        <ul>
+          <li><a href="#demo">Demo</a></li>
+          <li><a href="#gestos">Gestos</a></li>
+          <li><a href="#proceso">Proceso</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero__cuerpo">
+        <p class="chip mono aparece" style="--i:1"><span aria-hidden="true"></span>Diseño y Tecnologías UX · Trabajo final</p>
+        <h1 id="titulo" class="aparece" style="--i:2">Signal<br>Inicio<br>Seguro<span class="punto" aria-hidden="true">.</span></h1>
+        <p class="frase aparece" style="--i:3">Configura tu perfil y tu privacidad desde el primer día, sin mostrar tu número y sin perderte en los ajustes.</p>
+        <div class="acciones aparece" style="--i:4">
+          <button type="button" class="btn btn--pri" data-pantalla="index.html">Probar la demo
+            <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </button>
+          <a class="btn btn--sec" href="#proceso">Ver cómo lo hicimos <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div class="pie mono aparece" style="--i:5">
+        <p><span class="pie__punto" aria-hidden="true">●</span> 10 historias · 3 gestos · concepto académico</p>
+        <p>
+          <a href="https://www.figma.com/design/LEewyFuIgRBh8G1jf95BYm" target="_blank" rel="noopener">Figma ↗</a>
+          <a href="https://github.com/Velasquez4701/signal-inicio-seguro" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="index.html?app">App a pantalla completa ↗</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="telefono aparece" style="--i:3" id="demo">
+      <div class="telefono__pantalla">
+        <div class="telefono__barra" aria-hidden="true">
+          <span>9:41</span>
+          <svg viewBox="0 0 70 14" fill="#fff"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M31 4.5a9 9 0 0 1 12 0l-1.6 1.7a6.6 6.6 0 0 0-8.8 0zM34 8a4.6 4.6 0 0 1 6 0L37 11z"/><rect x="48" y="1" width="20" height="11" rx="3" fill="none" stroke="#fff" opacity=".5"/><rect x="50" y="3" width="15" height="7" rx="1.5"/></svg>
+        </div>
+        <div class="telefono__isla" aria-hidden="true"></div>
+        <div class="telefono__app" id="app-marco">
+          <iframe id="app" src="solicitudes.html" title="Prototipo de Signal Inicio Seguro"></iframe>
+        </div>
+        <div class="telefono__inicio" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="gestos" id="gestos">
+      <h2 class="gestos__titulo aparece" style="--i:4">Prueba los gestos</h2>
+      <button type="button" class="vidrio aparece" style="--i:5" data-pantalla="solicitudes.html" aria-pressed="true">
+        <span class="vidrio__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M15 7l5 5-5 5M9 7l-5 5 5 5"/></svg></span>
+        <span class="vidrio__texto"><b>Deslizar</b><span>Acepta o bloquea una solicitud con un movimiento.</span></span>
+        <span class="vidrio__ir" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+      <button type="button" class="vidrio aparece" style="--i:6" data-pantalla="asi-te-ven.html" aria-pressed="false">
+        <span class="vidrio__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7" opacity=".6"/><circle cx="12" cy="12" r="10.5" opacity=".3"/></svg></span>
+        <span class="vidrio__texto"><b>Mantener pulsado</b><span>Cambia quién ve cada dato y mira el resultado al instante.</span></span>
+        <span class="vidrio__ir" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+      <button type="button" class="vidrio aparece" style="--i:7" data-pantalla="solicitudes.html" aria-pressed="false">
+        <span class="vidrio__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span>
+        <span class="vidrio__texto"><b>Tirar para actualizar</b><span>Trae las solicitudes nuevas desde arriba.</span></span>
+        <span class="vidrio__ir" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+      <p class="gestos__nota aparece" style="--i:8">Toca una tarjeta y el celular va a esa pantalla. Con el ratón también funcionan los gestos.</p>
+    </div>
+    <span class="esquina esquina--arriba" aria-hidden="true">+</span>
+    <span class="esquina esquina--abajo" aria-hidden="true">+</span>
+  </section>
+
+  <section class="proceso" id="proceso" aria-labelledby="titulo-proceso">
+    <div class="proceso__cab revelar">
+      <h2 id="titulo-proceso">Cómo lo<br>hicimos<span class="punto">.</span></h2>
+      <p>Diez historias de usuario que salieron de las entrevistas, convertidas en un prototipo que funciona en el navegador y en el celular.</p>
+    </div>
+    <div class="rejilla">
+      <article class="caja revelar" style="--i:0">
+        <h3 class="etq">Historias de usuario</h3>
+        <ol class="historias">
+          <li>Guía de inicio en tres pasos</li>
+          <li>Agregar correo y LinkedIn al perfil</li>
+          <li>Decidir quién ve cada dato</li>
+          <li>Ver el perfil como lo ven otros</li>
+          <li>Invitar con QR sin mostrar el número</li>
+          <li>Elegir un nivel de privacidad listo</li>
+          <li>Revisar la solicitud de un desconocido</li>
+          <li>Alerta de posible estafa</li>
+          <li>Ver en Mi seguridad qué falta</li>
+          <li>Bloquear y reportar en un paso</li>
+        </ol>
+      </article>
+      <article class="caja revelar" style="--i:1" id="equipo">
+        <h3 class="etq">Equipo</h3>
+        <ul class="equipo">
+          <li><span class="avatar" aria-hidden="true">YA</span><span><b>Alvarado Sánchez, Yarko Joel</b><span>Coordinación y análisis del experimento</span></span></li>
+          <li><span class="avatar" aria-hidden="true">DM</span><span><b>Maturrano Rios, Danny Daniel</b><span>UX Research</span></span></li>
+          <li><span class="avatar" aria-hidden="true">LV</span><span><b>Luis Enrique Velásquez</b><span>UX/UI Design</span></span></li>
+          <li><span class="avatar" aria-hidden="true">SR</span><span><b>Rios Ortega, Sebastian Paolo</b><span>Frontend HTML y CSS</span></span></li>
+          <li><span class="avatar" aria-hidden="true">JC</span><span><b>Caicay Ramos, Juan Edson</b><span>Frontend JavaScript y QA</span></span></li>
+        </ul>
+      </article>
+      <div class="columna">
+        <article class="caja revelar" style="--i:2">
+          <h3 class="etq">Guía de estilo</h3>
+          <ul class="paleta">
+            <li><span style="background:#1F4FD1"></span>#1F4FD1</li>
+            <li><span style="background:#8FB0FF"></span>#8FB0FF</li>
+            <li><span style="background:#0F1115"></span>#0F1115</li>
+            <li><span style="background:#157F3D"></span>#157F3D</li>
+            <li><span style="background:#B42318"></span>#B42318</li>
+            <li><span style="background:#F3F4F6"></span>#F3F4F6</li>
+          </ul>
+          <div class="tipo"><span class="tipo__aa" aria-hidden="true">Aa</span><p><b>Inter</b><br>400 · 600 · 700<br>Texto mínimo de 16 px, contraste AA</p></div>
+        </article>
+        <article class="qr revelar" style="--i:3">
+          <div class="qr__codigo" id="qr" role="img" aria-label="Código QR para abrir la demo en el celular"></div>
+          <p><b>Pruébalo en tu celular</b><span>Escanea el código y usa la demo con los dedos.</span></p>
+        </article>
+      </div>
+    </div>
+    <footer class="aviso mono">
+      <p>Concepto académico, sin afiliación con Signal. Todos los datos son ficticios.</p>
+      <p>Diseño y Tecnologías UX · UPC</p>
+    </footer>
+  </section>
+
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/presentacion.js"></script>
+</body>
+</html>
