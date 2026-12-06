@@ -296,7 +296,7 @@ html.en-presentacion::-webkit-scrollbar { display: none; }
   font-weight: 600; font-size: var(--texto-sm); cursor: pointer;
 }
 .chip-nivel svg { width: 18px; height: 18px; }
-.chip-nivel__etiqueta { color: var(--color-texto-2); font-weight: 400; margin-right: 2px; }
+.chip-nivel__etiqueta { color: var(--color-texto-2); font-weight: 400; }
 .chip-nivel[data-nivel="nadie"] { background: var(--color-chip); color: var(--color-texto); }
 .chip-nivel:disabled { cursor: not-allowed; opacity: .75; }
 

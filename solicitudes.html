@@ -2,11 +2,13 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Solicitudes de mensaje · Signal Inicio Seguro · prototipo académico no afiliado a Signal">
   <title>Solicitudes · Signal Inicio Seguro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <script>/* Evita saltos de diseño: oculta la pantalla hasta que JavaScript la termina de pintar */document.documentElement.classList.add('cargando');document.addEventListener('DOMContentLoaded',function(){requestAnimationFrame(function(){document.documentElement.classList.remove('cargando');});});setTimeout(function(){document.documentElement.classList.remove('cargando');},2500);</script>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/componentes.css">
   <link rel="stylesheet" href="css/gestos.css">
@@ -31,8 +33,8 @@
 
     <main class="contenido" id="principal">
       <div class="segmentado" role="tablist" aria-label="Bandejas de solicitudes">
-        <button type="button" role="tab" id="tab-quiza" aria-controls="lista" aria-selected="true" data-bandeja="quiza">Quizá conozcas (0)</button>
-        <button type="button" role="tab" id="tab-spam" aria-controls="lista" aria-selected="false" data-bandeja="spam">Spam (0)</button>
+        <button type="button" role="tab" id="tab-quiza" aria-controls="panel-bandeja" aria-selected="true" data-bandeja="quiza">Quizá conozcas (0)</button>
+        <button type="button" role="tab" id="tab-spam" aria-controls="panel-bandeja" aria-selected="false" data-bandeja="spam">Spam (0)</button>
       </div>
 
       <p class="aviso-info"><span data-icono="info"></span>
@@ -51,7 +53,7 @@
         <div class="zona-refrescar__contenido" id="zona-contenido">
           <p class="nota actualizado" id="actualizado">Actualizado hace un momento</p>
           <!-- G1: cada tarjeta se puede deslizar -->
-          <ul class="lista-solicitudes" id="lista" role="tabpanel"></ul>
+          <div role="tabpanel" id="panel-bandeja" aria-labelledby="tab-quiza"><ul class="lista-solicitudes" id="lista"></ul></div>
         </div>
       </section>
 

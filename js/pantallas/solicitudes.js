@@ -77,7 +77,7 @@
       t.tabIndex = sel ? 0 : -1;
       t.textContent = (b === 'quiza' ? 'Quizá conozcas' : 'Spam') + ' (' + conteo[b] + ')';
     });
-    lista.setAttribute('aria-labelledby', estado.bandeja === 'quiza' ? 'tab-quiza' : 'tab-spam');
+    document.getElementById('panel-bandeja').setAttribute('aria-labelledby', estado.bandeja === 'quiza' ? 'tab-quiza' : 'tab-spam');
     actualizadoEl.textContent = 'Actualizado ' + tiempoRelativo(estado.ultimaActualizacion) + ' · tira hacia abajo para buscar';
 
     lista.innerHTML = '';

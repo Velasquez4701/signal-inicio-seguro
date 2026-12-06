@@ -75,8 +75,8 @@
       var id = b.dataset.dato, nivel = esNuevo(id) && id !== 'descripcion' ? 'nadie' : e.niveles[id];
       var n = Estado.NIVELES[nivel];
       b.dataset.nivel = nivel;
-      b.innerHTML = '<span class="chip-nivel__etiqueta">Quién lo ve:</span>' + UI.iconos[n.icono] + n.texto;
-      b.setAttribute('aria-label', 'Quién ve tu ' + Estado.dato(id).nombre.toLowerCase() + ': ' + n.texto + '. Cambiar');
+      b.innerHTML = '<span class="chip-nivel__etiqueta">Quién lo ve: </span>' + UI.iconos[n.icono] + n.texto;
+      b.setAttribute('aria-label', 'Quién lo ve: ' + n.texto + '. Tu ' + Estado.dato(id).nombre.toLowerCase() + '. Cambiar');
       b.disabled = esNuevo(id) && id !== 'descripcion';
       b.title = b.disabled ? 'Guarda el dato primero para elegir quién lo ve' : '';
     });
