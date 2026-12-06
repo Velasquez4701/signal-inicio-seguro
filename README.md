@@ -44,6 +44,9 @@ npx playwright install chromium
 npm test
 ```
 
+## Auditoría de calidad (Lighthouse)
+Las 16 pantallas de la app se auditan con Lighthouse 12.8 (perfil móvil, Chromium sin interfaz, servidor local). La ronda 1 encontró 21 fallas (favicon ausente, 2 nombres accesibles que no coincidían con el texto visible, un contraste de 4,46:1, un rol ARIA no permitido en Solicitudes y saltos de diseño CLS de hasta 0,465 en 5 pantallas). Tras corregirlas, la ronda 2 obtuvo 100 en accesibilidad, buenas prácticas y SEO en las 16 pantallas, y CLS menor que 0,1 en todas.
+
 ## Tecnologías
 HTML5 semántico · CSS3 (variables, flexbox, media queries, `prefers-color-scheme`, `prefers-reduced-motion`) · JavaScript puro (Pointer Events y Touch Events) · Playwright para pruebas.
 

@@ -9,7 +9,7 @@
   --color-primario-suave: #E8EEFC;
   --color-peligro: #B42318;
   --color-peligro-suave: #FDE8E7;
-  --color-exito: #157F3D;
+  --color-exito: #12723A;
   --color-exito-suave: #E4F4EA;
   --color-texto: #16181D;
   --color-texto-2: #4B5260;
@@ -169,3 +169,6 @@ button { font: inherit; color: inherit; }
 
 .nota { font-size: var(--texto-sm); color: var(--color-texto-2); margin: 0; }
 .nota a { color: var(--color-primario); font-weight: 600; }
+
+/* Mientras JavaScript pinta los datos guardados, la pantalla no se muestra a medias (evita saltos de diseño, CLS) */
+html.cargando .app { visibility: hidden; }
