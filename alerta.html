@@ -42,8 +42,10 @@
           <li data-icono="check">Dice ser un banco desde un número personal</li>
         </ul>
         <p>Los bancos no piden transferencias por chat. No abras el enlace ni compartas códigos.</p>
-        <button type="button" class="boton boton--peligro boton--bloque" id="bloquear">Bloquear y reportar</button>
-        <button type="button" class="enlace" id="ignorar">Ignorar alerta</button>
+        <!-- Mejora PU1 del test: la acción recomendada se dice antes del botón -->
+        <p class="alerta-estafa__recomendacion" id="recomendacion"><strong>Te recomendamos bloquearlo y reportarlo.</strong> No le avisaremos y no podrá volver a escribirte.</p>
+        <button type="button" class="boton boton--peligro boton--bloque" id="bloquear" aria-describedby="recomendacion">Bloquear y reportar</button>
+        <button type="button" class="enlace alerta-estafa__ignorar" id="ignorar">Ignorar de todos modos</button>
       </section>
 
       <!-- Alerta oculta: queda una nota para volver a verla -->

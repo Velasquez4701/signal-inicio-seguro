@@ -33,6 +33,7 @@
     try {
       localStorage.removeItem('sis:estado:v1');
       Object.keys(localStorage).forEach(function (k) { if (k.indexOf('pista:') === 0) localStorage.removeItem(k); });
+      Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf('pista-cerrada:') === 0) sessionStorage.removeItem(k); });
       sessionStorage.removeItem('sis:aviso');
       sessionStorage.removeItem('sis:sinConexion');
     } catch (e) { /* sin almacenamiento: la app ya empieza en su estado inicial */ }

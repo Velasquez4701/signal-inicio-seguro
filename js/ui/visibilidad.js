@@ -53,7 +53,7 @@
 
     return UI.elegirOpcion({
       icono: Estado.NIVELES[actual].icono,
-      titulo: '¿Quién ve tu ' + d.nombre.toLowerCase() + '?',
+      titulo: '¿Quién ve ' + d.frase + '?',
       texto: op.texto || 'El cambio se guarda al instante y lo puedes deshacer.',
       opciones: opciones, actual: actual
     }).then(function (nuevo) { return UI.cambiarNivel(idDato, nuevo); });

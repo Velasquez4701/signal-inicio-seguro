@@ -19,15 +19,16 @@
     nadie:     { texto: 'Nadie',     ayuda: 'Solo tú',                            icono: 'candado' }
   };
 
-  /* Datos del perfil: orden, nombre y artículo para frases como «lo ve». */
+  /* Datos del perfil: orden, nombre, artículo para frases como «lo ve» y
+     frase para etiquetas como «Quién ve tu correo» (mejora PU4 del test). */
   var DATOS = [
-    { id: 'foto',        nombre: 'Foto',        art: 'la' },
-    { id: 'descripcion', nombre: 'Descripción', art: 'la' },
-    { id: 'correo',      nombre: 'Correo',      art: 'lo' },
-    { id: 'linkedin',    nombre: 'LinkedIn',    art: 'lo' },
-    { id: 'telefono',    nombre: 'Teléfono',    art: 'lo', sinLista: true },
+    { id: 'foto',        nombre: 'Foto',        art: 'la', frase: 'tu foto' },
+    { id: 'descripcion', nombre: 'Descripción', art: 'la', frase: 'tu descripción' },
+    { id: 'correo',      nombre: 'Correo',      art: 'lo', frase: 'tu correo' },
+    { id: 'linkedin',    nombre: 'LinkedIn',    art: 'lo', frase: 'tu LinkedIn' },
+    { id: 'telefono',    nombre: 'Teléfono',    art: 'lo', frase: 'tu teléfono', sinLista: true },
     // Dato opcional: solo aparece en las listas cuando la persona lo agrega (HU02)
-    { id: 'web',         nombre: 'Web',         art: 'la', opcional: true }
+    { id: 'web',         nombre: 'Web',         art: 'la', frase: 'tu web', opcional: true }
   ];
 
   /* Listas propias (HU03). Familia y Trabajo vienen de ejemplo; las que

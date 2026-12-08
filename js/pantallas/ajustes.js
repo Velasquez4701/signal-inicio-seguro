@@ -58,7 +58,10 @@
     }).then(function (v) {
       if (!v) return;
       Estado.reiniciar();
-      try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('pista:') === 0) localStorage.removeItem(k); }); } catch (e) { /* nada */ }
+      try {
+        Object.keys(localStorage).forEach(function (k) { if (k.indexOf('pista:') === 0) localStorage.removeItem(k); });
+        Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf('pista-cerrada:') === 0) sessionStorage.removeItem(k); });
+      } catch (e) { /* nada */ }
       UI.aviso('Listo: la demo volvió al estado inicial.');
     });
   });

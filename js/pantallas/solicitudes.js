@@ -128,6 +128,7 @@
     // G1 · Deslizar
     var control = Gestos.deslizar(art, {
       alConfirmar: function (dir, ctl) {
+        UI.pista.usada('deslizar');
         if (dir === 'derecha') ctl.salir('derecha', function () { esSpam ? noEsSpam(s.id) : aceptar(s.id); });
         else bloquear(s.id, ctl);
       }
@@ -254,7 +255,10 @@
     if (!e.target.checked) errorEl.hidden = true;
   });
   document.getElementById('reiniciar').addEventListener('click', function () {
-    try { localStorage.removeItem('pista:deslizar'); localStorage.removeItem('pista:tirar'); } catch (e) { /* */ }
+    try {
+      localStorage.removeItem('pista:deslizar'); localStorage.removeItem('pista:tirar');
+      sessionStorage.removeItem('pista-cerrada:deslizar');
+    } catch (e) { /* */ }
     Gestos.simularSinConexion(false);
     location.reload();
   });
@@ -265,7 +269,8 @@
   }, 30000);
 
   UI.pista(document.getElementById('pistas'), 'deslizar',
-    'Desliza una solicitud: <kbd>→ Aceptar</kbd> · <kbd>← Bloquear</kbd>. Tira hacia abajo para buscar nuevas.');
+    'Desliza una solicitud: <kbd>→ Aceptar</kbd> · <kbd>← Bloquear</kbd>. Tira hacia abajo para buscar nuevas.',
+    { animacion: 'deslizar' });
 
   pintar();
 })();
