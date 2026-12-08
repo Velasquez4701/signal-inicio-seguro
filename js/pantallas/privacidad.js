@@ -47,7 +47,7 @@
     ul.innerHTML = '';
     Estado.datosActivos().forEach(function (d) {
       var li = document.createElement('li');
-      li.innerHTML = '<a class="fila" href="privacidad-dato.html#' + d.id + '"><span class="fila__texto">' + d.nombre + '</span>' +
+      li.innerHTML = '<a class="fila" href="privacidad-dato.html#' + d.id + '"><span class="fila__texto">Quién ve ' + d.frase + '</span>' +
         '<span class="fila__valor">' + Estado.NIVELES[e.niveles[d.id]].texto + '</span>' +
         '<span class="fila__chevron">' + UI.iconos.chevron + '</span></a>';
       ul.appendChild(li);

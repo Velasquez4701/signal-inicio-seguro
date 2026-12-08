@@ -81,6 +81,34 @@
 .pista kbd {
   font: inherit; font-weight: 700; color: var(--color-primario);
 }
+/* Animación corta del gesto (mejora PU3 del test) */
+.pista__demo {
+  position: relative; flex: none; width: 48px; height: 36px;
+  border-radius: 8px; background: var(--color-chip); overflow: hidden;
+}
+.pista__tarjeta {
+  position: absolute; inset: 8px 10px; border-radius: 4px;
+  border: 1px solid var(--color-primario); background: var(--color-primario-suave);
+}
+.pista__dedo {
+  position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px;
+  border-radius: 50%; background: var(--color-primario); opacity: .55;
+}
+.pista__demo--deslizar .pista__tarjeta,
+.pista__demo--deslizar .pista__dedo { animation: pista-deslizar 2.4s ease-in-out infinite; }
+.pista__demo--mantener .pista__dedo { animation: pista-mantener 1.8s ease-in-out infinite; }
+@keyframes pista-deslizar {
+  0%, 15%, 50%, 65%, 100% { transform: translateX(0); }
+  30% { transform: translateX(10px); }
+  80% { transform: translateX(-10px); }
+}
+@keyframes pista-mantener {
+  0%, 100% { transform: scale(.6); opacity: .35; }
+  50% { transform: scale(1.15); opacity: .7; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pista__demo .pista__tarjeta, .pista__demo .pista__dedo { animation: none; }
+}
 
 /* ---------- Estado vacío (E07) ---------- */
 .vacio {

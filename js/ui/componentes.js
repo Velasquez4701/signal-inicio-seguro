@@ -139,21 +139,38 @@
   };
 
   /* ---------------- Pista de gesto (primera vez) ----------------
-     Los gestos son invisibles: se enseñan una vez con una tarjeta
-     descartable y se recuerda en localStorage.                     */
-  UI.pista = function (contenedor, clave, html) {
-    var vista = false;
-    try { vista = localStorage.getItem('pista:' + clave) === '1'; } catch (e) { /* sin almacenamiento */ }
-    if (vista) return;
+     Los gestos son invisibles: se enseñan con una tarjeta que muestra
+     el movimiento en una animación corta. Mejora PU3 del test: la
+     pista se retira sola cuando la persona usa el gesto (UI.pista.usada);
+     la X solo la oculta en esta visita, para que vuelva a aparecer
+     hasta que el gesto se haya usado al menos una vez.            */
+  function leerMarca(almacen, k) { try { return almacen.getItem(k) === '1'; } catch (e) { return false; } }
+  function marcar(almacen, k) { try { almacen.setItem(k, '1'); } catch (e) { /* sin almacenamiento */ } }
+
+  UI.pista = function (contenedor, clave, html, opciones) {
+    opciones = opciones || {};
+    if (leerMarca(localStorage, 'pista:' + clave) || leerMarca(sessionStorage, 'pista-cerrada:' + clave)) return;
     var el = document.createElement('div');
     el.className = 'pista';
-    el.innerHTML = '<div class="pista__texto">' + html + '</div>' +
-      '<button type="button" class="boton-icono boton-icono--fantasma" aria-label="Entendido, ocultar pista">' + UI.iconos.cerrar + '</button>';
+    el.dataset.pista = clave;
+    var demo = opciones.animacion
+      ? '<span class="pista__demo pista__demo--' + opciones.animacion + '" aria-hidden="true">' +
+        '<span class="pista__tarjeta"></span><span class="pista__dedo"></span></span>'
+      : '';
+    el.innerHTML = demo + '<div class="pista__texto">' + html + '</div>' +
+      '<button type="button" class="boton-icono boton-icono--fantasma" aria-label="Ocultar la pista por ahora">' + UI.iconos.cerrar + '</button>';
     el.querySelector('button').addEventListener('click', function () {
-      try { localStorage.setItem('pista:' + clave, '1'); } catch (e) { /* sin almacenamiento */ }
+      marcar(sessionStorage, 'pista-cerrada:' + clave);
       el.remove();
     });
     contenedor.prepend(el);
+  };
+
+  // La persona usó el gesto: la pista ya cumplió y no vuelve a mostrarse.
+  UI.pista.usada = function (clave) {
+    marcar(localStorage, 'pista:' + clave);
+    var el = document.querySelector('.pista[data-pista="' + clave + '"]');
+    if (el) el.remove();
   };
 
   /* ---------------- Íconos (SVG en línea, trazo 2 px) ---------------- */

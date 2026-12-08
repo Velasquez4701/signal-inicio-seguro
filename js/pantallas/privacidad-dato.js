@@ -26,7 +26,7 @@
       var li = document.createElement('li');
       li.className = 'dato-nivel' + (d.id === resaltar ? ' dato-nivel--resaltado' : '');
       li.id = d.id;
-      li.innerHTML = '<h2 class="dato-nivel__titulo" id="t-' + d.id + '">' + UI.iconos[ICONO_DATO[d.id]] + d.nombre +
+      li.innerHTML = '<h2 class="dato-nivel__titulo" id="t-' + d.id + '">' + UI.iconos[ICONO_DATO[d.id]] + 'Quién ve ' + d.frase +
         (d.sinLista && nivel === 'nadie' ? '<small>Predeterminado</small>' : '') + '</h2>';
 
       var grupo = document.createElement('div');

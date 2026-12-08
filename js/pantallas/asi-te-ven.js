@@ -63,7 +63,7 @@
         '<button type="button" class="nivel" data-nivel="' + d.nivel + '" aria-label="Cambiar quién ve ' + d.nombre + '. Ahora: ' + n.texto + '">' +
         UI.iconos[n.icono] + n.texto + '</button>';
       li.querySelector('.nivel').addEventListener('click', function () { elegirNivel(d.id); });
-      Gestos.mantenerPulsado(li, { alActivar: function () { elegirNivel(d.id); } });
+      Gestos.mantenerPulsado(li, { alActivar: function () { UI.pista.usada('mantener'); elegirNivel(d.id); } });
       listaDatos.appendChild(li);
     });
   }
@@ -100,7 +100,8 @@
   });
 
   UI.pista(document.getElementById('pistas'), 'mantener',
-    '<kbd>Mantén pulsado</kbd> un dato para cambiar quién lo ve sin salir de la vista previa.');
+    '<kbd>Mantén pulsado</kbd> un dato para cambiar quién lo ve sin salir de la vista previa.',
+    { animacion: 'mantener' });
 
   pintar();
 })();
