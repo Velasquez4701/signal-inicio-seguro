@@ -6,6 +6,7 @@
 const { chromium } = require('playwright');
 const path = require('path');
 
+const { prepararPagina } = require('./util');
 const base = 'file://' + path.resolve(__dirname, '..') + '/';
 let fallas = 0;
 function ok(cond, msg) { console.log((cond ? '  ✓ ' : '  ✗ ') + msg); if (!cond) fallas++; }
@@ -14,7 +15,7 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {
   const navegador = await chromium.launch();
   const ctx = await navegador.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
-  const page = await ctx.newPage();
+  const page = prepararPagina(await ctx.newPage());
   const errores = [];
   page.on('pageerror', (e) => errores.push(e.message));
 
