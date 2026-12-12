@@ -1,0 +1,33 @@
+ronda,pantalla,rendimiento,accesibilidad,buenas_practicas,seo,CLS,FCP_s,LCP_s,peso_KiB,auditorias_fallidas
+1 (antes),bienvenida.html,100,100,96,100,0,1.52,1.52,125,errors-in-console
+1 (antes),chats.html,97,100,96,100,0.1,1.47,1.47,125,errors-in-console label-content-name-mismatch
+1 (antes),ajustes.html,100,100,96,100,0.001,1.46,1.46,126,errors-in-console
+1 (antes),privacidad.html,86,100,96,100,0.268,1.5,1.5,129,errors-in-console
+1 (antes),editar-perfil.html,99,100,96,100,0.063,1.53,1.53,136,errors-in-console label-content-name-mismatch
+1 (antes),privacidad-dato.html,97,100,96,100,0.103,1.49,1.49,120,errors-in-console
+1 (antes),asi-te-ven.html,85,100,96,100,0.291,1.5,1.5,137,errors-in-console
+1 (antes),qr.html,98,100,96,100,0.007,1.81,1.81,183,errors-in-console
+1 (antes),chequeo.html,89,96,96,100,0.219,1.45,1.45,124,errors-in-console color-contrast
+1 (antes),mi-seguridad.html,96,100,96,100,0,1.46,2.69,124,errors-in-console
+1 (antes),pin.html,99,100,96,100,0,1.63,1.63,122,errors-in-console
+1 (antes),solicitudes.html,79,96,96,100,0.465,1.66,1.66,149,errors-in-console aria-allowed-role listitem
+1 (antes),solicitud.html,100,100,96,100,0.001,1.5,1.5,116,errors-in-console
+1 (antes),alerta.html,100,100,96,100,0.009,1.45,1.45,126,errors-in-console
+1 (antes),bloqueo-hecho.html,100,100,96,100,0,1.5,1.5,126,errors-in-console
+1 (antes),bloqueados.html,100,100,96,100,0.002,1.51,1.51,124,errors-in-console
+2 (después),bienvenida.html,100,100,100,100,0,1.51,1.51,126,
+2 (después),chats.html,100,100,100,100,0.017,1.5,1.5,125,
+2 (después),ajustes.html,100,100,100,100,0.02,1.45,1.45,126,
+2 (después),privacidad.html,100,100,100,100,0,1.51,1.51,129,
+2 (después),editar-perfil.html,99,100,100,100,0,1.57,1.57,136,
+2 (después),privacidad-dato.html,100,100,100,100,0,1.46,1.46,121,
+2 (después),asi-te-ven.html,100,100,100,100,0,1.5,1.5,137,
+2 (después),qr.html,98,100,100,100,0,1.81,1.81,183,
+2 (después),chequeo.html,100,100,100,100,0,1.45,1.45,125,
+2 (después),mi-seguridad.html,94,100,100,100,0.085,1.51,2.67,125,
+2 (después),pin.html,100,100,100,100,0,1.51,1.51,123,
+2 (después),solicitudes.html,99,100,100,100,0,1.59,1.59,150,
+2 (después),solicitud.html,100,100,100,100,0,1.51,1.51,126,
+2 (después),alerta.html,100,100,100,100,0,1.5,1.5,127,
+2 (después),bloqueo-hecho.html,100,100,100,100,0,1.47,1.47,126,
+2 (después),bloqueados.html,100,100,100,100,0,1.45,1.45,125,

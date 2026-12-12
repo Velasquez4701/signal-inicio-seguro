@@ -43,9 +43,14 @@ npm install
 npx playwright install chromium
 npm test
 ```
+`npm test` corre las cuatro suites (gestos, navegación, presentación y mejoras) aunque una falle y al final muestra el total: 121 comprobaciones. Cada prueba espera a que la pantalla termine de pintarse antes de leerla (`pruebas/util.js`), para que el resultado no dependa de la velocidad del equipo.
 
 ## Auditoría de calidad (Lighthouse)
 Las 16 pantallas de la app se auditan con Lighthouse 12.8 (perfil móvil, Chromium sin interfaz, servidor local). La ronda 1 encontró 21 fallas (favicon ausente, 2 nombres accesibles que no coincidían con el texto visible, un contraste de 4,46:1, un rol ARIA no permitido en Solicitudes y saltos de diseño CLS de hasta 0,465 en 5 pantallas). Tras corregirlas, la ronda 2 obtuvo 100 en accesibilidad, buenas prácticas y SEO en las 16 pantallas, y CLS menor que 0,1 en todas.
+
+## Evidencias del informe
+- `evidencias/lighthouse_rondas.csv`: resultados de Lighthouse de las 16 pantallas en las rondas 1 y 2 (puntajes, CLS, FCP, LCP y peso), resumidos en la Tabla 38 del informe.
+- `evidencias/plantilla_test_usuarios.xlsx`: registro del test con usuarios (30 registros U1 a U5 × T1 a T6, SUS y resumen), descrito en el Anexo J. Solo contiene códigos anónimos.
 
 ## Tecnologías
 HTML5 semántico · CSS3 (variables, flexbox, media queries, `prefers-color-scheme`, `prefers-reduced-motion`) · JavaScript puro (Pointer Events y Touch Events) · Playwright para pruebas.
@@ -54,6 +59,17 @@ HTML5 semántico · CSS3 (variables, flexbox, media queries, `prefers-color-sche
 - Rama `main` = lo que se ve publicado en GitHub Pages.
 - Cada cambio en un commit pequeño con un mensaje que diga qué hace, en español (por ejemplo, «Agrega pantalla N10 Personas bloqueadas»).
 - Antes de subir: abrir las pantallas tocadas y correr `npm test`.
+
+## Equipo (Grupo 2)
+| Integrante | Rol |
+|---|---|
+| Alvarado Sánchez, Yarko Joel | Coordinación y análisis del experimento |
+| Maturrano Rios, Danny Daniel | UX Research |
+| Velasquez Campos, Luis Enrique | UX/UI Design |
+| Rios Ortega, Sebastian Paolo | Frontend: HTML y CSS |
+| Caicay Ramos, Juan Edson | Frontend: JavaScript y QA |
+
+Curso Diseño y Tecnologías UX (1FIS0282), UPC, ciclo 2625.
 
 ## Créditos
 - Generador de QR: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) de Kazuhiko Arase (licencia MIT), en `js/vendor/qrcode.js`.
