@@ -5,6 +5,7 @@
 const { chromium } = require('playwright');
 const path = require('path');
 
+const { prepararPagina } = require('./util');
 const base = 'file://' + path.resolve(__dirname, '..') + '/';
 let fallas = 0;
 function ok(cond, msg) { console.log((cond ? '  ✓ ' : '  ✗ ') + msg); if (!cond) fallas++; }
@@ -16,7 +17,7 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
   console.log('Presentación en pantalla grande');
   const ctx = await navegador.newContext({ viewport: { width: 1440, height: 900 } });
-  const page = await ctx.newPage();
+  const page = prepararPagina(await ctx.newPage());
   page.on('pageerror', (e) => errores.push(e.message));
   // Estado de una visita anterior: la presentación debe empezar de cero igual
   await page.goto(base + 'chats.html');
@@ -61,7 +62,7 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
   console.log('Celular');
   const movil = await navegador.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
-  const p2 = await movil.newPage();
+  const p2 = prepararPagina(await movil.newPage());
   await p2.goto(base + 'presentacion.html');
   await p2.waitForURL(/(bienvenida|chats)\.html/);
   ok(true, 'en el celular la presentación abre la app a pantalla completa');
